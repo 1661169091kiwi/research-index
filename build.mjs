@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { Marked } from 'marked';
 import katex from 'katex';
 import { PACK_LIST } from './app/feed/packs.mjs';
@@ -560,12 +561,25 @@ function splashHtml(L) {
     .replace('{{dl}}', JSON.stringify(esc(x.dl))).replace('{{net}}', JSON.stringify(esc(x.net)));
 }
 
+// The web version's service worker (src/sw.js): the app's files to keep, and a version that changes only when one of
+// them does (the site is rebuilt every day; an unchanged app is not downloaded again)
+function writeServiceWorker(dist) {
+  const files = ['index.html', 'manifest.webmanifest', ...LANGS.map((l) => `${l}/papers.html`)];
+  const list = (dir, re) => (fs.existsSync(path.join(dist, dir)) ? fs.readdirSync(path.join(dist, dir)).filter((f) => re.test(f)).map((f) => `${dir}/${f}`) : []);
+  files.push(...list('assets', /\.(css|js|svg)$/), ...list('assets/katex', /\.(css|js)$/), ...list('assets/mobile', /\.mjs$/), ...list('assets/mobile/feed', /\.mjs$/));
+  const hash = createHash('sha1');
+  for (const f of files) hash.update(f).update(fs.readFileSync(path.join(dist, f)));
+  const version = `${CTX.version}-${hash.digest('hex').slice(0, 10)}`;
+  fs.writeFileSync(path.join(dist, 'sw.js'), fs.readFileSync(path.join(SRC, 'sw.js'), 'utf8').replace("'__VERSION__'", JSON.stringify(version)).replace('const SHELL = __SHELL__;', `const SHELL = ${JSON.stringify(files)};`));
+}
+
 // The web version's head start: the paper snapshot starts downloading at once (before any script runs; only while
 // this browser has no library for the pack yet), and the app's code files all at once instead of one import at a time.
 function webHead() {
   const seed = `<script>(function(){try{var p=localStorage.getItem('ri-pack')||'ai';if(localStorage.getItem('ri-lib:'+p))return;var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href='../assets/mobile/seed/'+(p==='ai'?'':p+'/')+'papers.json';document.head.appendChild(l);}catch(e){}}());</script>`;
   const mods = [...fs.readdirSync(path.join(ROOT, 'mobile', 'src')).filter((f) => f.endsWith('.mjs')).map((f) => `../assets/mobile/${f}`), ...MOBILE_FEED.map((f) => `../assets/mobile/feed/${f}`)];
-  return `\n${seed}\n${mods.map((m) => `<link rel="modulepreload" href="${m}">`).join('\n')}`;
+  const sw = `<script>if('serviceWorker' in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../sw.js',{scope:'../',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){})},3000)});</script>`;
+  return `\n${seed}\n${sw}\n${mods.map((m) => `<link rel="modulepreload" href="${m}">`).join('\n')}`;
 }
 
 function layout({ L, title, bodyClass, bar, main, after = '' }) {
@@ -1046,6 +1060,7 @@ export function build({ quiet = false, docsDir = DOCS_DIR, outDir = DIST, mobile
       background_color: '#eef0f4', theme_color: '#eef0f4', icons: [{ src: 'assets/icon.svg', sizes: 'any', type: 'image/svg+xml' }],
     }, null, 1));
     fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
+    writeServiceWorker(DIST);
   }
 
   if (!quiet && web) console.log(`Research index: built the web version${relay ? ` (arXiv relay ${relay})` : ' (no arXiv relay: papers from Hugging Face only)'} → ${DIST}`);

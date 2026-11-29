@@ -30,6 +30,10 @@ Without a relay the web version still works, with papers from Hugging Face only.
 `main`): every day at 04:30 Beijing time, and by hand right after a release (**Actions → Web version → Run
 workflow**, or `gh workflow run web.yml --ref main`). GitHub Pages is set to **Source: GitHub Actions**.
 
+The site has a service worker ([`src/sw.js`](../src/sw.js), with its file list written by `build.mjs`): after the
+first visit the app opens from the browser's own copy, at once and offline too (papers are in the browser's
+database). A newly published version is fetched in the background on a visit and used from the next one.
+
 Each build also runs [`snapshot.mjs`](snapshot.mjs): the app's own fetching code, once per discipline pack, saving
 the newest papers into the site (`assets/mobile/seed/`). A first visit starts from that snapshot, so papers show
 at once; the page brings itself up to date in the background afterwards.
