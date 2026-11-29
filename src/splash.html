@@ -67,23 +67,24 @@ body.ri-settle .swipe,body.ri-settle .scroller{animation:rsSettle .55s cubic-bez
   <div class="st"></div>
 </div>
 <script>
-// Stays until the app is really ready: the feed service has started (1), papers are on screen (2), and the first
-// ones' covers and the fonts have loaded (3). The bar moves toward each stage as it is reached and creeps on in
-// between, so it never looks stuck. At least 1.9 s on screen (the mark and the name finish drawing); at most 15 s (a first
-// start fetches the library from arXiv: the page then shows its own progress).
+// Stays until the app is really ready: its code and the paper snapshot have loaded and the feed service has started
+// (1), papers are on screen (2), and the first ones' covers and the fonts have loaded (3). The bar moves toward each
+// stage as it is reached and creeps on in between, so it never looks stuck; while the snapshot downloads it shows how
+// much has arrived (boot.mjs calls RISplash.loading). At least 1.9 s on screen (the mark and the name finish drawing).
+// It never lifts onto an empty page: only once the app is up does it give up waiting for papers (15 s; a first start
+// without a snapshot then shows the page's own progress), and only after 2 minutes if the app never comes up.
 (function () {
   var el = document.getElementById('ri-splash'); if (!el) return;
-  var S = {{steps}}, SLOW = {{slow}};
+  var S = {{steps}}, SLOW = {{slow}}, DL = {{dl}}, NET = {{net}};
   var fill = el.querySelector('.fl'), st = el.querySelector('.st');
-  var t0 = performance.now(), stage = 0, shown = -1, cur = 0, since = t0, coverWait = 0, done = false;
+  var t0 = performance.now(), stage = 0, shown = '', cur = 0, since = t0, coverWait = 0, done = false, dl = null;
   var GOAL = [0.34, 0.7, 0.92, 1];
-  function say(i, slow) {
-    var key = i + (slow ? 's' : '');
+  function say(text, dots) {
+    var key = text + dots;
     if (shown === key) return; shown = key;
-    st.innerHTML = '<b>' + (slow ? SLOW : S[i]) + '</b>' + (i < 3 ? '<i>.</i><i>.</i><i>.</i>' : ' ✓');
+    st.innerHTML = '<b>' + text + '</b>' + (dots ? '<i>.</i><i>.</i><i>.</i>' : ' ✓');
   }
-  say(0);
-  function q(s) { return document.querySelector(s); }
+  say(S[0], true);
   function ready1() { try { return !!(window.RIFeed && window.RIFeed.META); } catch (e) { return false; } }
   function cards() { return document.querySelectorAll('#sw-track .sw-card[data-id], #grid .card'); }
   function coversIn() {
@@ -93,29 +94,40 @@ body.ri-settle .swipe,body.ri-settle .scroller{animation:rsSettle .55s cubic-bez
   }
   function finish() {
     if (done) return; done = true;
-    stage = 3; say(3); el.classList.add('is-ready'); fill.style.width = '100%';
+    stage = 3; say(S[3], false); el.classList.add('is-ready'); fill.style.width = '100%';
     setTimeout(function () {
       el.classList.add('is-out');
       document.body.classList.add('ri-settle');
       setTimeout(function () { el.remove(); document.body.classList.remove('ri-settle'); }, 620);
     }, 420);
   }
-  window.RISplash = { finish: finish };
+  var mb = function (n) { return (n / 1048576).toFixed(n < 1048576 ? 2 : 1); };
+  // the snapshot's download: bytes so far, and the total when known
+  window.RISplash = { finish: finish, loading: function (p) { dl = p || null; } };
   (function tick() {
     if (done) return;
     var now = performance.now();
     if (stage === 0 && ready1()) { stage = 1; since = now; }
     if (stage === 1 && cards().length) { stage = 2; since = now; coverWait = now; }
-    if (stage < 2 && now - t0 > 5000) say(stage, true); else say(stage);
-    var goal = GOAL[stage];
-    // creep toward the next stage while waiting, never reaching it
-    var next = GOAL[Math.min(3, stage + 1)];
-    goal += (next - goal) * 0.75 * (1 - Math.exp(-(now - since) / 4000));
+    var goal = GOAL[stage], next = GOAL[Math.min(3, stage + 1)];
+    if (stage === 0 && dl && dl.got) {
+      // downloading the snapshot: the text and the bar say how far it has got
+      var f = dl.total ? Math.min(1, dl.got / dl.total) : 0;
+      say(DL.replace('{got}', mb(dl.got)).replace('{total}', dl.total ? mb(dl.total) : '?'), true);
+      goal = dl.total ? 0.04 + 0.28 * f : goal;
+    } else {
+      if (stage === 0) say(now - t0 > 8000 ? NET : S[0], true);
+      else if (stage === 1) say(now - since > 5000 ? SLOW : S[1], true);
+      else say(S[2], true);
+      // creep toward the next stage while waiting, never reaching it
+      goal += (next - goal) * 0.75 * (1 - Math.exp(-(now - since) / 4000));
+    }
     cur += (goal - cur) * 0.14;
     if (now - t0 > 1400) fill.style.width = (cur * 100).toFixed(1) + '%';
     var minOk = now - t0 > 1900; // the name has landed
     if (minOk && stage === 2 && (coversIn() || now - coverWait > 2500)) return finish();
-    if (now - t0 > 15000) return finish();
+    if (stage === 1 && now - since > 15000) return finish();
+    if (now - t0 > 120000) return finish();
     setTimeout(tick, 40); // a timer, not animation frames: those stop in a background tab
   })();
 })();

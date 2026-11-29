@@ -510,7 +510,7 @@
     META.status.count = b.count;
     if (!feed.total && !view.query && !personal()) { renderStatus(); clearTimeout(emptyReload); emptyReload = setTimeout(() => load(true), 700); return; }
     if (b.added > 0 && !personal()) {
-      newBelow += b.added;
+      if (b.label !== 'snapshot') newBelow += b.added; // the rest of the web's snapshot is not news
       // you had reached the end: the new ones are there to scroll to now
       if (feed.done && !feed.loading && feed.order.length) { feed.done = false; end.hidden = true; load(false); }
     }

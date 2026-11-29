@@ -30,10 +30,27 @@ const send = (channel, data) => { for (const cb of listeners.get(channel) || [])
 
 // the snapshot a first start begins from: in the phone app the desktop app's papers (AI pack); on the web the
 // newest papers of each pack, fetched when the site was built (web/snapshot.mjs): seed/<name>.json, seed/<pack>/<name>.json
-async function seedFile(name) {
+// onBytes(n): how much has arrived so far (the loading screen shows it while a first visit waits for the papers)
+async function seedFile(name, onBytes) {
   const rel = `./seed/${PACK.id === 'ai' ? '' : `${PACK.id}/`}${name}.json`;
-  try { const r = await fetch(new URL(rel, import.meta.url)); return r.ok ? await r.json() : undefined; } catch { return undefined; }
+  try {
+    const r = await fetch(new URL(rel, import.meta.url));
+    if (!r.ok) return undefined;
+    if (!onBytes || !r.body?.getReader) return await r.json();
+    const reader = r.body.getReader(), parts = [];
+    let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      parts.push(value); got += value.length; onBytes(got);
+    }
+    const buf = new Uint8Array(got);
+    let at = 0;
+    for (const p of parts) { buf.set(p, at); at += p.length; }
+    return JSON.parse(new TextDecoder().decode(buf));
+  } catch { return undefined; }
 }
+const splashSays = (p) => { try { window.RISplash?.loading?.(p); } catch { /* no loading screen */ } };
 
 const keys = createKeys();
 // everything waiting to be written, written (before the page goes away, e.g. to switch packs)
@@ -45,8 +62,14 @@ const ready = (async () => {
   const data = {};
   for (const n of FILES) data[n] = await files.read(fileName(`${n}.json`));
   // first start: begin from the snapshot built into the app or the site (if there is one for this pack)
+  // (the web's snapshot comes in two parts: the small first one now, the rest once the page is up)
+  let morePapers = false;
   if (!data.papers) {
-    const [papers, translations, state] = await Promise.all(['papers', 'translations', 'state'].map(seedFile));
+    // one object the loading screen reads on every tick: bytes so far, and the total once state.json has said it
+    const prog = { got: 0, total: 0 };
+    const stateP = seedFile('state').then((s) => { prog.total = s?._seed?.papers || 0; return s; });
+    const [papers, translations, state] = await Promise.all([seedFile('papers', (got) => { prog.got = got; splashSays(prog); }), seedFile('translations'), stateP]);
+    if (state?._seed) { morePapers = state._seed.more > 2; delete state._seed; }
     data.papers = papers;
     data.translations = data.translations || translations;
     data.state = data.state || state;
@@ -94,6 +117,15 @@ const ready = (async () => {
     return res;
   };
   service.start();
+  // the rest of the snapshot, once the first papers are on screen; and a note that this browser has a library now
+  // (the next visit does not ask the page to fetch the snapshot early)
+  if (morePapers) setTimeout(async () => {
+    const more = await seedFile('papers-more');
+    if (!more) return;
+    const added = store.upsert(Object.values(more));
+    send('feed:batch', { added, label: 'snapshot', count: Object.keys(store.papers).length });
+  }, 2500);
+  try { localStorage.setItem(`ri-lib:${PACK.id}`, '1'); } catch { /* storage off */ }
   // save before the app is put away
   document.addEventListener('visibilitychange', () => { if (document.hidden) store.flush(); });
   window.addEventListener('pagehide', () => store.flush());

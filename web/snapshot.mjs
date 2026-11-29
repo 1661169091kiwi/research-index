@@ -11,6 +11,7 @@ import { createStoreCore } from '../app/feed/store-core.mjs';
 import { createFeedService } from '../app/feed/service.mjs';
 import { useFetch } from '../app/feed/sources.mjs';
 import { usePack, PACKS } from '../app/feed/packs.mjs';
+import { venueOf } from '../app/feed/venues.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -40,11 +41,28 @@ for (const id of packs) {
   if (!n) { say(`snapshot ${id}: no papers (left out)`); continue; }
   const dir = path.join(site, 'assets', 'mobile', 'seed', ...(id === 'ai' ? [] : [id]));
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'papers.json'), JSON.stringify(papers));
-  // when it was fetched (so the page does not fetch everything again at once), and where reading further back stopped
+  // Two parts. The first is what a first visit waits for, so it is small: the newest papers, plus the ones with a
+  // figure, an acceptance or many upvotes (they make the first deck). The rest comes in after the page is up.
+  const all = Object.values(papers);
+  const first = new Map();
+  for (const p of [...all].sort((a, b) => (b.published || '').localeCompare(a.published || '')).slice(0, 420)) first.set(p.id, p);
+  let extra = 0;
+  for (const p of all) {
+    if (extra >= 180 || first.has(p.id)) continue;
+    if (p.cover?.url || venueOf(p) || (p.hf?.upvotes || 0) >= 10) { first.set(p.id, p); extra++; }
+  }
+  const rest = Object.fromEntries(all.filter((p) => !first.has(p.id)).map((p) => [p.id, p]));
+  const firstJson = JSON.stringify(Object.fromEntries(first)), restJson = JSON.stringify(rest);
+  fs.writeFileSync(path.join(dir, 'papers.json'), firstJson);
+  fs.writeFileSync(path.join(dir, 'papers-more.json'), restJson);
+  // when it was fetched (so the page does not fetch everything again at once), where reading further back stopped,
+  // and the parts' sizes (the loading screen shows the download's progress)
   const meta = store.state.meta || {};
-  fs.writeFileSync(path.join(dir, 'state.json'), JSON.stringify({ meta: { lastFetch: meta.lastFetch || Date.now(), lastDeep: meta.lastDeep || 0, venuesV: meta.venuesV || 0, backfill: meta.backfill || {} } }));
-  const covers = Object.values(papers).filter((p) => p.cover?.url).length;
-  say(`snapshot ${id}: ${n} papers, ${covers} with figures, ${Math.round(fs.statSync(path.join(dir, 'papers.json')).size / 1024)} KB, ${Math.round((Date.now() - t0) / 1000)} s`);
+  fs.writeFileSync(path.join(dir, 'state.json'), JSON.stringify({
+    meta: { lastFetch: meta.lastFetch || Date.now(), lastDeep: meta.lastDeep || 0, venuesV: meta.venuesV || 0, backfill: meta.backfill || {} },
+    _seed: { papers: Buffer.byteLength(firstJson), more: Buffer.byteLength(restJson) },
+  }));
+  const covers = all.filter((p) => p.cover?.url).length;
+  say(`snapshot ${id}: ${n} papers (${first.size} first, ${Math.round(Buffer.byteLength(firstJson) / 1024)} KB; ${n - first.size} later, ${Math.round(Buffer.byteLength(restJson) / 1024)} KB), ${covers} with figures, ${Math.round((Date.now() - t0) / 1000)} s`);
 }
 process.exit(0);

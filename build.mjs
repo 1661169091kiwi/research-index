@@ -545,8 +545,8 @@ function tabs(L, current) {
 
 // the phone app's loading screen (src/splash.html): inline in the page, so it shows before anything else loads
 const SPLASH_TEXT = {
-  zh: { name: '研究索引', tag: '一次读一篇论文', steps: ['正在连接论文库', '正在整理推荐', '正在加载封面', '准备就绪'], slow: '首次启动，正在获取论文', tracking: '0.06em', tagTracking: '0.12em' },
-  en: { name: 'Research Index', tag: 'One paper at a time', steps: ['Opening the library', 'Picking papers for you', 'Loading covers', 'Ready'], slow: 'First start: fetching papers', tracking: '-0.02em', tagTracking: '0.01em' },
+  zh: { name: '研究索引', tag: '一次读一篇论文', steps: ['正在连接论文库', '正在整理推荐', '正在加载封面', '准备就绪'], slow: '首次启动，正在获取论文', dl: '正在下载论文 {got} / {total} MB', net: '网络较慢，仍在加载', tracking: '0.06em', tagTracking: '0.12em' },
+  en: { name: 'Research Index', tag: 'One paper at a time', steps: ['Opening the library', 'Picking papers for you', 'Loading covers', 'Ready'], slow: 'First start: fetching papers', dl: 'Downloading papers {got} / {total} MB', net: 'Slow network, still loading', tracking: '-0.02em', tagTracking: '0.01em' },
 };
 function splashHtml(L) {
   const x = SPLASH_TEXT[L] || SPLASH_TEXT.en;
@@ -556,7 +556,16 @@ function splashHtml(L) {
   return fs.readFileSync(path.join(SRC, 'splash.html'), 'utf8')
     .replace('{{chars}}', chars).replace('{{tag}}', esc(x.tag)).replace('{{name}}', esc(x.name))
     .replace('{{tracking}}', x.tracking).replace('{{tagTracking}}', x.tagTracking)
-    .replace('{{steps}}', JSON.stringify(x.steps.map((v) => esc(v)))).replace('{{slow}}', JSON.stringify(esc(x.slow)));
+    .replace('{{steps}}', JSON.stringify(x.steps.map((v) => esc(v)))).replace('{{slow}}', JSON.stringify(esc(x.slow)))
+    .replace('{{dl}}', JSON.stringify(esc(x.dl))).replace('{{net}}', JSON.stringify(esc(x.net)));
+}
+
+// The web version's head start: the paper snapshot starts downloading at once (before any script runs; only while
+// this browser has no library for the pack yet), and the app's code files all at once instead of one import at a time.
+function webHead() {
+  const seed = `<script>(function(){try{var p=localStorage.getItem('ri-pack')||'ai';if(localStorage.getItem('ri-lib:'+p))return;var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href='../assets/mobile/seed/'+(p==='ai'?'':p+'/')+'papers.json';document.head.appendChild(l);}catch(e){}}());</script>`;
+  const mods = [...fs.readdirSync(path.join(ROOT, 'mobile', 'src')).filter((f) => f.endsWith('.mjs')).map((f) => `../assets/mobile/${f}`), ...MOBILE_FEED.map((f) => `../assets/mobile/feed/${f}`)];
+  return `\n${seed}\n${mods.map((m) => `<link rel="modulepreload" href="${m}">`).join('\n')}`;
 }
 
 function layout({ L, title, bodyClass, bar, main, after = '' }) {
@@ -569,7 +578,7 @@ function layout({ L, title, bodyClass, bar, main, after = '' }) {
 <meta name="theme-color" content="#f6f5f1">
 <meta name="color-scheme" content="light">
 <title>${esc(title)}</title>${CTX.web ? `
-<meta name="ri-relay" content="${esc(CTX.relay || '')}">
+<meta name="ri-relay" content="${esc(CTX.relay || '')}">${webHead()}
 <meta name="description" content="${esc(L === 'zh' ? '一次读一篇论文：arXiv 智能体、强化学习等方向的论文推荐，带中文翻译和 AI 解读。' : 'One paper at a time: arXiv papers on agents, RL and more, with translation and AI takes.')}">
 <link rel="manifest" href="../manifest.webmanifest">
 <script>(function(){var r=document.documentElement;if(matchMedia('(max-width: 760px) and (pointer: coarse)').matches)r.classList.add('is-mobile');}());</script>` : ''}
@@ -1000,7 +1009,9 @@ export function build({ quiet = false, docsDir = DOCS_DIR, outDir = DIST, mobile
 
   // Bundle the fonts so the portal works offline (Latin: Inter / Inter Tight, Chinese: Noto Sans SC).
   let fontCss = '';
-  const fontSets = [['inter', ['wght.css', 'wght-italic.css']], ['inter-tight', ['wght.css', 'wght-italic.css']], ['noto-sans-sc', ['wght.css']]];
+  // the web version leaves out the Chinese webfont: a phone or computer has good Chinese fonts of its own (PingFang,
+  // Microsoft YaHei, Noto CJK), and on a slow network its 0.7 MB of pieces held up a first visit
+  const fontSets = [['inter', ['wght.css', 'wght-italic.css']], ['inter-tight', ['wght.css', 'wght-italic.css']], ...(CTX.web ? [] : [['noto-sans-sc', ['wght.css']]])];
   for (const [pkg, sheets] of fontSets) {
     const base = path.join(ROOT, 'node_modules', '@fontsource-variable', pkg);
     for (const css of sheets) {
