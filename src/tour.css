@@ -38,85 +38,85 @@
 .tour-btn.primary { background: var(--primary, #007aff); color: #fff; min-width: 108px; }
 
 /* ---------- the mini phone ---------- */
-.tp { position: relative; width: 150px; height: 236px; border-radius: 24px; background: var(--page, #eeeff2); overflow: hidden;
+.tour .tp { position: relative; width: 150px; height: 236px; border-radius: 24px; background: var(--page, #eeeff2); overflow: hidden;
   box-shadow: 0 0 0 5px var(--card, #fafafc), 0 0 0 6px var(--hair, rgba(27, 28, 32, 0.1)), 0 14px 30px rgba(0, 0, 0, 0.12); }
-.tp-top { position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: 26px; display: flex; align-items: center; gap: 4px; padding: 0 7px; background: var(--page, #eeeff2); }
-.tp-tabs { position: relative; flex: 1; height: 16px; border-radius: 8px; background: var(--card, #fafafc); display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; text-align: center; padding: 2px; font-size: 6.5px; font-weight: 650; color: var(--on-2, #44474e); white-space: nowrap; overflow: hidden; }
-.tp-tabs span { position: relative; z-index: 1; overflow: hidden; }
-.tp-tabs .tp-pick { position: absolute; z-index: 0; top: 2px; bottom: 2px; left: 2px; width: calc((100% - 4px) / 4); border-radius: 6px; background: var(--primary, #007aff); }
-.tp-tabs span:first-of-type { color: #fff; }
-.tp-ico { width: 14px; height: 14px; display: grid; place-items: center; color: var(--on, #1b1c20); flex: none; }
-.tp-ico svg { width: 11px; height: 11px; }
-.tp-stage { position: absolute; left: 0; right: 0; top: 26px; bottom: 30px; overflow: hidden; }
-.tp-track { position: absolute; inset: 0; }
-.tp-card { position: absolute; left: 0; right: 0; height: 100%; background: var(--card, #fafafc); }
-.tp-cv { position: relative; height: 58%; overflow: hidden; background: var(--bg); color: var(--fg); }
-.tp-cv i { position: absolute; background: var(--ac); }
-.tp-cv em { position: absolute; left: 8px; bottom: 6px; font-style: normal; font-size: 19px; font-weight: 760; letter-spacing: -0.045em; line-height: 0.9; }
-.tp-lines { padding: 8px; display: flex; flex-direction: column; gap: 5px; }
-.tp-lines s { display: block; height: 6px; border-radius: 3px; background: var(--fill-2, rgba(120, 120, 128, 0.2)); }
-.tp-lines s:nth-child(1) { width: 90%; height: 8px; } .tp-lines s:nth-child(2) { width: 70%; height: 8px; } .tp-lines s:nth-child(3) { width: 96%; margin-top: 4px; } .tp-lines s:nth-child(4) { width: 84%; }
-.k-ai { --bg: #1f3be6; --fg: #fff; --ac: #f3c745; } .k-ai i { width: 82%; aspect-ratio: 1; border-radius: 50%; right: -26%; top: -14%; }
-.k-mat { --bg: #f3c745; --fg: #0f0f0f; --ac: #1f3be6; } .k-mat i { left: 8px; top: 12px; width: 40%; aspect-ratio: 1; border: 7px solid var(--ac); background: transparent; border-radius: 50%; box-sizing: border-box; }
-.k-life { --bg: #138a5e; --fg: #fff; --ac: #e7e3d8; } .k-life i { width: 72%; aspect-ratio: 1; right: 0; top: 0; border-bottom-left-radius: 100%; }
-.k-med { --bg: #e2412b; --fg: #fff; --ac: #0f0f0f; } .k-med i { inset: 0; clip-path: polygon(100% 0, 100% 100%, 38% 100%); }
-.tp-bar { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 30px; background: var(--card, #fafafc); display: grid; grid-template-columns: repeat(5, 1fr); place-items: center; box-shadow: 0 -1px 0 var(--hair, rgba(27, 28, 32, 0.1)); }
-.tp-bar b { width: 18px; height: 18px; display: grid; place-items: center; color: var(--on, #1b1c20); }
-.tp-bar b svg { width: 13px; height: 13px; }
-.tp-bar b.hide { color: var(--muted, #6f727a); }
+.tour .tp-top { position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: 26px; display: flex; align-items: center; gap: 4px; padding: 0 7px; background: var(--page, #eeeff2); }
+.tour .tp-tabs { position: relative; flex: 1; height: 16px; border-radius: 8px; background: var(--card, #fafafc); display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; text-align: center; padding: 2px; font-size: 6.5px; font-weight: 650; color: var(--on-2, #44474e); white-space: nowrap; overflow: hidden; }
+.tour .tp-tabs span { position: relative; z-index: 1; overflow: hidden; }
+.tour .tp-tabs .tp-pick { position: absolute; z-index: 0; top: 2px; bottom: 2px; left: 2px; width: calc((100% - 4px) / 4); border-radius: 6px; background: var(--primary, #007aff); }
+.tour .tp-tabs span:first-of-type { color: #fff; }
+.tour .tp-ico { width: 14px; height: 14px; display: grid; place-items: center; color: var(--on, #1b1c20); flex: none; }
+.tour .tp-ico svg { width: 11px; height: 11px; }
+.tour .tp-stage { position: absolute; left: 0; right: 0; top: 26px; bottom: 30px; overflow: hidden; }
+.tour .tp-track { position: absolute; inset: 0; }
+.tour .tp-card { position: absolute; left: 0; right: 0; height: 100%; background: var(--card, #fafafc); }
+.tour .tp-cv { position: relative; height: 58%; overflow: hidden; background: var(--bg); color: var(--fg); }
+.tour .tp-cv i { position: absolute; background: var(--ac); }
+.tour .tp-cv em { position: absolute; left: 8px; bottom: 6px; font-style: normal; font-size: 19px; font-weight: 760; letter-spacing: -0.045em; line-height: 0.9; }
+.tour .tp-lines { padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+.tour .tp-lines s { display: block; height: 6px; border-radius: 3px; background: var(--fill-2, rgba(120, 120, 128, 0.2)); }
+.tour .tp-lines s:nth-child(1) { width: 90%; height: 8px; } .tour .tp-lines s:nth-child(2) { width: 70%; height: 8px; } .tour .tp-lines s:nth-child(3) { width: 96%; margin-top: 4px; } .tour .tp-lines s:nth-child(4) { width: 84%; }
+.tour .k-ai { --bg: #1f3be6; --fg: #fff; --ac: #f3c745; } .tour .k-ai i { width: 82%; aspect-ratio: 1; border-radius: 50%; right: -26%; top: -14%; }
+.tour .k-mat { --bg: #f3c745; --fg: #0f0f0f; --ac: #1f3be6; } .tour .k-mat i { left: 8px; top: 12px; width: 40%; aspect-ratio: 1; border: 7px solid var(--ac); background: transparent; border-radius: 50%; box-sizing: border-box; }
+.tour .k-life { --bg: #138a5e; --fg: #fff; --ac: #e7e3d8; } .tour .k-life i { width: 72%; aspect-ratio: 1; right: 0; top: 0; border-bottom-left-radius: 100%; }
+.tour .k-med { --bg: #e2412b; --fg: #fff; --ac: #0f0f0f; } .tour .k-med i { inset: 0; clip-path: polygon(100% 0, 100% 100%, 38% 100%); }
+.tour .tp-bar { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 30px; background: var(--card, #fafafc); display: grid; grid-template-columns: repeat(5, 1fr); place-items: center; box-shadow: 0 -1px 0 var(--hair, rgba(27, 28, 32, 0.1)); }
+.tour .tp-bar b { width: 18px; height: 18px; display: grid; place-items: center; color: var(--on, #1b1c20); }
+.tour .tp-bar b svg { width: 13px; height: 13px; }
+.tour .tp-bar b.hide { color: var(--muted, #6f727a); }
 /* a finger: where to touch */
-.tp-finger { position: absolute; z-index: 6; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: rgba(27, 28, 32, 0.22); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85); opacity: 0; }
+.tour .tp-finger { position: absolute; z-index: 6; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: rgba(27, 28, 32, 0.22); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85); opacity: 0; }
 
 /* 1 · swipe up: the card goes up, the next one comes in */
-.d-swipe .tp-track { animation: tdSwipe 3s var(--ease, ease) infinite; }
-.d-swipe .tp-card:nth-child(2) { top: 100%; }
-.d-swipe .tp-finger { left: 50%; top: 78%; animation: tdFingerUp 3s ease infinite; }
+.tour .d-swipe .tp-track { animation: tdSwipe 3s var(--ease, ease) infinite; }
+.tour .d-swipe .tp-card:nth-child(2) { top: 100%; }
+.tour .d-swipe .tp-finger { left: 50%; top: 78%; animation: tdFingerUp 3s ease infinite; }
 @keyframes tdSwipe { 0%, 30% { transform: none; opacity: 1; } 55%, 86% { transform: translateY(-100%); opacity: 1; } 90% { transform: translateY(-100%); opacity: 0; } 91%, 94% { transform: none; opacity: 0; } 100% { transform: none; opacity: 1; } }
 @keyframes tdFingerUp { 0%, 20% { opacity: 0; top: 80%; transform: scale(1.2); } 28% { opacity: 1; transform: scale(1); top: 80%; } 52% { opacity: 1; top: 38%; } 60%, 100% { opacity: 0; top: 34%; } }
 
 /* 2 · one tap opens the paper, two taps like it */
-.d-tap .tp-sheet { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: 74%; border-radius: 14px 14px 0 0; background: var(--card, #fafafc); box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.12); padding: 12px 10px; transform: translateY(105%); animation: tdSheet 4.4s var(--ease, ease) infinite; }
-.d-tap .tp-sheet s { display: block; height: 6px; border-radius: 3px; margin-bottom: 6px; background: var(--fill-2, rgba(120, 120, 128, 0.2)); }
-.d-tap .tp-sheet s:first-child { width: 80%; height: 9px; margin-bottom: 10px; background: var(--on, #1b1c20); opacity: 0.75; }
-.d-tap .tp-sheet .ai { display: inline-block; margin-top: 4px; padding: 3px 7px; border-radius: 8px; background: var(--primary, #007aff); color: #fff; font-size: 7px; font-weight: 700; }
-.d-tap .tp-finger { left: 50%; top: 42%; animation: tdTaps 4.4s ease infinite; }
-.d-tap .tp-heart { position: absolute; z-index: 5; left: 50%; top: 40%; width: 46px; height: 46px; margin: -23px 0 0 -23px; color: var(--like-c, #ff3b30); opacity: 0; animation: tdHeart 4.4s ease infinite; }
-.d-tap .tp-heart svg { width: 100%; height: 100%; }
-.d-tap .tp-heart path { fill: currentColor; }
+.tour .d-tap .tp-sheet { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; height: 74%; border-radius: 14px 14px 0 0; background: var(--card, #fafafc); box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.12); padding: 12px 10px; transform: translateY(105%); animation: tdSheet 4.4s var(--ease, ease) infinite; }
+.tour .d-tap .tp-sheet s { display: block; height: 6px; border-radius: 3px; margin-bottom: 6px; background: var(--fill-2, rgba(120, 120, 128, 0.2)); }
+.tour .d-tap .tp-sheet s:first-child { width: 80%; height: 9px; margin-bottom: 10px; background: var(--on, #1b1c20); opacity: 0.75; }
+.tour .d-tap .tp-sheet .ai { display: inline-block; margin-top: 4px; padding: 3px 7px; border-radius: 8px; background: var(--primary, #007aff); color: #fff; font-size: 7px; font-weight: 700; }
+.tour .d-tap .tp-finger { left: 50%; top: 42%; animation: tdTaps 4.4s ease infinite; }
+.tour .d-tap .tp-heart { position: absolute; z-index: 5; left: 50%; top: 40%; width: 46px; height: 46px; margin: -23px 0 0 -23px; color: var(--like-c, #ff3b30); opacity: 0; animation: tdHeart 4.4s ease infinite; }
+.tour .d-tap .tp-heart svg { width: 100%; height: 100%; }
+.tour .d-tap .tp-heart path { fill: currentColor; }
 @keyframes tdSheet { 0%, 12% { transform: translateY(105%); } 22%, 40% { transform: none; } 48%, 100% { transform: translateY(105%); } }
 @keyframes tdTaps { 0%, 4% { opacity: 0; transform: scale(1.3); } 8% { opacity: 1; transform: scale(1); } 11% { transform: scale(0.78); } 14% { transform: scale(1); opacity: 1; } 20%, 54% { opacity: 0; } 58% { opacity: 1; transform: scale(1); } 61% { transform: scale(0.78); } 64% { transform: scale(1); } 67% { transform: scale(0.78); } 70% { transform: scale(1); opacity: 1; } 78%, 100% { opacity: 0; } }
 @keyframes tdHeart { 0%, 66% { opacity: 0; transform: scale(0.2) rotate(-12deg); } 72% { opacity: 1; transform: scale(1.25) rotate(-6deg); } 78% { transform: scale(0.95); } 84% { opacity: 1; transform: scale(1); } 94%, 100% { opacity: 0; transform: scale(1.1) translateY(-14px); } }
 
 /* 3 · the bar: like, save, share, open; × for not interested */
-.d-bar .tp-bar b { animation: tdBtn 4s ease infinite; }
-.d-bar .tp-bar b:nth-child(1) { --on-c: var(--like-c, #ff3b30); animation-delay: 0s; }
-.d-bar .tp-bar b:nth-child(2) { --on-c: var(--primary, #007aff); animation-delay: 0.7s; }
-.d-bar .tp-bar b:nth-child(3) { --on-c: var(--primary, #007aff); animation-delay: 1.4s; }
-.d-bar .tp-bar b:nth-child(4) { --on-c: var(--primary, #007aff); animation-delay: 2.1s; }
-.d-bar .tp-bar b:nth-child(5) { --on-c: var(--on, #1b1c20); animation-delay: 2.8s; }
-.d-bar .tp-bar b:nth-child(-n+2) svg path { animation: tdFill 4s ease infinite; animation-delay: inherit; }
-.d-bar .tp-bar { box-shadow: 0 -1px 0 var(--hair, rgba(27, 28, 32, 0.1)), 0 -10px 24px rgba(0, 0, 0, 0.06); }
-.d-bar .tp-card { animation: tdDim 4s ease infinite; }
+.tour .d-bar .tp-bar b { animation: tdBtn 4s ease infinite; }
+.tour .d-bar .tp-bar b:nth-child(1) { --on-c: var(--like-c, #ff3b30); animation-delay: 0s; }
+.tour .d-bar .tp-bar b:nth-child(2) { --on-c: var(--primary, #007aff); animation-delay: 0.7s; }
+.tour .d-bar .tp-bar b:nth-child(3) { --on-c: var(--primary, #007aff); animation-delay: 1.4s; }
+.tour .d-bar .tp-bar b:nth-child(4) { --on-c: var(--primary, #007aff); animation-delay: 2.1s; }
+.tour .d-bar .tp-bar b:nth-child(5) { --on-c: var(--on, #1b1c20); animation-delay: 2.8s; }
+.tour .d-bar .tp-bar b:nth-child(-n+2) svg path { animation: tdFill 4s ease infinite; animation-delay: inherit; }
+.tour .d-bar .tp-bar { box-shadow: 0 -1px 0 var(--hair, rgba(27, 28, 32, 0.1)), 0 -10px 24px rgba(0, 0, 0, 0.06); }
+.tour .d-bar .tp-card { animation: tdDim 4s ease infinite; }
 @keyframes tdBtn { 0%, 4% { transform: none; color: var(--on, #1b1c20); } 9% { transform: scale(1.45); color: var(--on-c); } 16%, 60% { transform: scale(1.1); color: var(--on-c); } 70%, 100% { transform: none; color: var(--on, #1b1c20); } }
 @keyframes tdFill { 0%, 6% { fill: none; } 9%, 60% { fill: currentColor; } 70%, 100% { fill: none; } }
 @keyframes tdDim { 0%, 72% { opacity: 1; transform: none; } 82% { opacity: 0.25; transform: scale(0.94); } 92%, 100% { opacity: 1; transform: none; } }
 
 /* 4 · tabs: swipe sideways; the search, with ✦ */
-.d-tabs .tp-tabs .tp-pick { animation: tdPick 4.4s var(--ease, ease) infinite; }
-.d-tabs .tp-tabs span:first-of-type { color: inherit; }
-.d-tabs .tp-tabs span { animation: tdTabInk 4.4s ease infinite; }
-.d-tabs .tp-tabs span:nth-of-type(1) { animation-name: tdTab1; }
-.d-tabs .tp-tabs span:nth-of-type(2) { animation-name: tdTab2; }
-.d-tabs .tp-tabs span:nth-of-type(3) { animation-name: tdTab3; }
-.d-tabs .tp-tabs span:nth-of-type(4) { animation: none; }
-.d-tabs .tp-track { animation: tdSide 4.4s var(--ease, ease) infinite; }
-.d-tabs .tp-card:nth-child(2) { left: 100%; right: -100%; }
-.d-tabs .tp-card:nth-child(3) { left: 200%; right: -200%; }
-.d-tabs .tp-finger { top: 50%; animation: tdFingerSide 4.4s ease infinite; }
-.d-tabs .tp-search { position: absolute; z-index: 5; left: 7px; right: 7px; top: 4px; height: 18px; border-radius: 9px; background: var(--card, #fafafc); box-shadow: 0 0 0 1px var(--primary, #007aff); display: flex; align-items: center; gap: 3px; padding: 0 5px; font-size: 7px; color: var(--muted, #6f727a); opacity: 0; transform: scaleX(0.2); transform-origin: right; animation: tdSearch 4.4s var(--ease, ease) infinite; }
-.d-tabs .tp-search svg { width: 9px; height: 9px; flex: none; }
-.d-tabs .tp-search .spark { margin-left: auto; color: var(--primary, #007aff); }
-.d-tabs .tp-search .q { color: var(--on, #1b1c20); font-weight: 600; overflow: hidden; white-space: nowrap; width: 0; animation: tdType 4.4s steps(14) infinite; }
+.tour .d-tabs .tp-tabs .tp-pick { animation: tdPick 4.4s var(--ease, ease) infinite; }
+.tour .d-tabs .tp-tabs span:first-of-type { color: inherit; }
+.tour .d-tabs .tp-tabs span { animation: tdTabInk 4.4s ease infinite; }
+.tour .d-tabs .tp-tabs span:nth-of-type(1) { animation-name: tdTab1; }
+.tour .d-tabs .tp-tabs span:nth-of-type(2) { animation-name: tdTab2; }
+.tour .d-tabs .tp-tabs span:nth-of-type(3) { animation-name: tdTab3; }
+.tour .d-tabs .tp-tabs span:nth-of-type(4) { animation: none; }
+.tour .d-tabs .tp-track { animation: tdSide 4.4s var(--ease, ease) infinite; }
+.tour .d-tabs .tp-card:nth-child(2) { left: 100%; right: -100%; }
+.tour .d-tabs .tp-card:nth-child(3) { left: 200%; right: -200%; }
+.tour .d-tabs .tp-finger { top: 50%; animation: tdFingerSide 4.4s ease infinite; }
+.tour .d-tabs .tp-search { position: absolute; z-index: 5; left: 7px; right: 7px; top: 4px; height: 18px; border-radius: 9px; background: var(--card, #fafafc); box-shadow: 0 0 0 1px var(--primary, #007aff); display: flex; align-items: center; gap: 3px; padding: 0 5px; font-size: 7px; color: var(--muted, #6f727a); opacity: 0; transform: scaleX(0.2); transform-origin: right; animation: tdSearch 4.4s var(--ease, ease) infinite; }
+.tour .d-tabs .tp-search svg { width: 9px; height: 9px; flex: none; }
+.tour .d-tabs .tp-search .spark { margin-left: auto; color: var(--primary, #007aff); }
+.tour .d-tabs .tp-search .q { color: var(--on, #1b1c20); font-weight: 600; overflow: hidden; white-space: nowrap; width: 0; animation: tdType 4.4s steps(14) infinite; }
 @keyframes tdPick { 0%, 14% { transform: none; } 24%, 38% { transform: translateX(100%); } 48%, 100% { transform: translateX(200%); } }
 @keyframes tdTab1 { 0%, 14% { color: #fff; } 20%, 100% { color: inherit; } }
 @keyframes tdTab2 { 0%, 18% { color: inherit; } 24%, 40% { color: #fff; } 46%, 100% { color: inherit; } }
@@ -127,14 +127,14 @@
 @keyframes tdType { 0%, 66% { width: 0; } 86%, 100% { width: 46px; } }
 
 /* 5 · settings: the ⋯ opens the menu */
-.d-set .tp-top .tp-ico:last-child { border-radius: 50%; animation: tdPress 4s ease infinite; }
-.d-set .tp-menu { position: absolute; z-index: 6; right: 6px; top: 24px; width: 110px; border-radius: 12px; padding: 5px; background: var(--card, #fafafc); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16), 0 0 0 1px var(--hair, rgba(27, 28, 32, 0.1)); transform-origin: top right; transform: scale(0.3); opacity: 0; animation: tdMenu 4s var(--sp-unfold, ease) infinite; font-size: 7.5px; font-weight: 620; }
-.d-set .tp-menu div { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 5px 5px; border-radius: 7px; }
-.d-set .tp-menu .seg { display: flex; gap: 1px; padding: 1px; border-radius: 6px; background: var(--fill, rgba(120, 120, 128, 0.12)); }
-.d-set .tp-menu .seg i { font-style: normal; font-size: 6.5px; padding: 2px 3px; border-radius: 5px; }
-.d-set .tp-menu .seg i:first-child { background: var(--primary, #007aff); color: #fff; }
-.d-set .tp-menu div:nth-child(2) { animation: tdRow 4s ease infinite; }
-.d-set .tp-finger { left: 89%; top: 7%; animation: tdTapMenu 4s ease infinite; }
+.tour .d-set .tp-top .tp-ico:last-child { border-radius: 50%; animation: tdPress 4s ease infinite; }
+.tour .d-set .tp-menu { position: absolute; z-index: 6; right: 6px; top: 24px; width: 110px; border-radius: 12px; padding: 5px; background: var(--card, #fafafc); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16), 0 0 0 1px var(--hair, rgba(27, 28, 32, 0.1)); transform-origin: top right; transform: scale(0.3); opacity: 0; animation: tdMenu 4s var(--sp-unfold, ease) infinite; font-size: 7.5px; font-weight: 620; }
+.tour .d-set .tp-menu div { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 5px 5px; border-radius: 7px; }
+.tour .d-set .tp-menu .seg { display: flex; gap: 1px; padding: 1px; border-radius: 6px; background: var(--fill, rgba(120, 120, 128, 0.12)); }
+.tour .d-set .tp-menu .seg i { font-style: normal; font-size: 6.5px; padding: 2px 3px; border-radius: 5px; }
+.tour .d-set .tp-menu .seg i:first-child { background: var(--primary, #007aff); color: #fff; }
+.tour .d-set .tp-menu div:nth-child(2) { animation: tdRow 4s ease infinite; }
+.tour .d-set .tp-finger { left: 89%; top: 7%; animation: tdTapMenu 4s ease infinite; }
 @keyframes tdPress { 0%, 14% { background: transparent; } 18%, 30% { background: var(--fill-2, rgba(120, 120, 128, 0.2)); } 36%, 100% { background: transparent; } }
 @keyframes tdMenu { 0%, 18% { opacity: 0; transform: scale(0.3); } 30%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: scale(0.9); } }
 @keyframes tdRow { 0%, 50% { background: transparent; } 56%, 76% { background: var(--fill, rgba(120, 120, 128, 0.12)); } 82%, 100% { background: transparent; } }

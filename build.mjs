@@ -578,7 +578,7 @@ function splashHtml(L) {
   // one character after another once the deck has gathered, the whole name within 0.35 s (a long English name
   // staggers faster)
   const n = [...x.name].length, gap = Math.min(0.083, 0.35 / Math.max(1, n - 1));
-  const chars = [...x.name].map((c, i) => `<span style="animation-delay:${(1.8 + i * gap).toFixed(3)}s">${esc(c)}</span>`).join('');
+  const chars = [...x.name].map((c, i) => `<span style="--d:${(1.8 + i * gap).toFixed(3)}s">${esc(c)}</span>`).join('');
   let html = fs.readFileSync(path.join(SRC, 'splash.html'), 'utf8');
   x.cards.forEach((c, i) => { html = html.replace(`{{p${i}}}`, esc(c)); });
   return html
@@ -1002,7 +1002,7 @@ function redirectPage(start = 'index.html') {
   return `<!doctype html>
 <html><head><meta charset="utf-8"><meta name="theme-color" content="#f6f5f1"><title>Research index · 研究索引</title>
 <style>html{background:#eef0f4;font:15px system-ui,sans-serif}a{color:#1f3be6;margin:0 8px}@media (prefers-color-scheme:dark){html{background:#111216}}</style>
-<script>var l;try{l=localStorage.getItem('ri-lang')}catch(e){}if(l!=='en'&&l!=='zh'){l=/^zh/i.test(navigator.language||'')?'zh':'en'}location.replace(l+'/${start}'+location.hash);</script>
+<script>var l;try{l=localStorage.getItem('ri-lang')}catch(e){}if(l!=='en'&&l!=='zh'){l=/^zh/i.test(navigator.language||'')?'zh':'en'}location.replace(l+'/${start}'+location.search+location.hash);</script>
 </head><body><noscript><a href="en/index.html">English</a><a href="zh/index.html">中文</a></noscript></body></html>
 `;
 }
