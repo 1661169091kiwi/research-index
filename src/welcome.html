@@ -1,0 +1,131 @@
+<div id="ri-welcome" role="dialog" aria-modal="true" aria-labelledby="rw-title" hidden>
+<style>
+/* Research Index — the first start: language and discipline, chosen before anything is loaded (the splash waits
+   behind this, and the app starts with the chosen pack's library). Shown once; the head script decides
+   (build.mjs welcomeHead). Glass theme tokens, with fallbacks for the classic style. */
+#ri-welcome{position:fixed;inset:0;z-index:2147483001;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--page,#eef0f4);color:var(--on,#1b1c20);
+  font-family:var(--display,system-ui,sans-serif);display:flex;flex-direction:column;
+  padding:calc(var(--sa-top,0px) + 28px) 18px calc(var(--sa-bottom,0px) + 22px);transition:opacity .42s ease,transform .5s cubic-bezier(.45,0,.2,1),filter .45s ease}
+#ri-welcome[hidden]{display:none}
+#ri-welcome.is-out{opacity:0;transform:scale(1.04);filter:blur(6px);pointer-events:none}
+#ri-welcome.is-leaving{opacity:.4;transition-duration:.18s}
+#ri-welcome .rw-in{width:100%;max-width:440px;margin:auto;display:flex;flex-direction:column;gap:24px}
+#ri-welcome .rw-in>*{animation:rwUp .62s var(--sp-presence,cubic-bezier(.3,1.3,.5,1)) both}
+#ri-welcome .rw-in>:nth-child(2){animation-delay:.06s}#ri-welcome .rw-in>:nth-child(3){animation-delay:.12s}#ri-welcome .rw-in>:nth-child(4){animation-delay:.18s}#ri-welcome .rw-in>:nth-child(5){animation-delay:.24s}
+/* the icon as the splash ends up: the blue tile, the other disciplines' cards behind it */
+#ri-welcome .rw-mark{position:relative;width:58px;height:58px;margin:0 0 4px 6px}
+#ri-welcome .rw-mark i{position:absolute;inset:0;border-radius:14px}
+#ri-welcome .rw-mark .l0{background:#e2412b;transform:translate(-4px,1px) rotate(-13deg)}
+#ri-welcome .rw-mark .l1{background:#f3c745;transform:translate(1px,-5px) rotate(4deg)}
+#ri-welcome .rw-mark .l2{background:#138a5e;transform:translate(5px,1px) rotate(15deg)}
+#ri-welcome .rw-mark .t{background:linear-gradient(150deg,#3352ff,#1f3be6 55%,#1630c2);box-shadow:0 6px 16px rgba(20,30,70,.18),inset 0 1px 0 rgba(255,255,255,.35)}
+#ri-welcome .rw-mark .t b{position:absolute;background:#fff;border-radius:1.5px}
+#ri-welcome .rw-mark .t b:nth-child(1){left:21.9%;top:21.9%;width:15.6%;height:56.25%}
+#ri-welcome .rw-mark .t b:nth-child(2){left:46.9%;top:21.9%;width:31.25%;height:15.6%}
+#ri-welcome .rw-mark .t b:nth-child(3){left:62.5%;top:62.5%;width:15.6%;height:15.6%}
+#ri-welcome h1{margin:0;font-size:28px;line-height:1.15;font-weight:750;letter-spacing:{{tracking}}}
+#ri-welcome .rw-sub{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--on-2,#44474e)}
+#ri-welcome h2{margin:0 0 10px 4px;font-size:13px;font-weight:650;color:var(--muted,#6f727a)}
+/* language: a segmented control, the one in use solid */
+#ri-welcome .rw-seg{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:3px;border-radius:999px;background:var(--fill,rgba(120,120,128,.12))}
+#ri-welcome .rw-seg button{appearance:none;border:0;border-radius:999px;height:40px;font:600 15px/1 var(--display,system-ui,sans-serif);color:var(--on,#1b1c20);background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s,color .2s}
+#ri-welcome .rw-seg button[aria-checked="true"]{background:var(--primary,#007aff);color:#fff}
+/* disciplines: four cards, each with its generated cover */
+#ri-welcome .rw-packs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#ri-welcome .rw-pack{appearance:none;border:0;position:relative;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  display:flex;flex-direction:column;gap:3px;padding:12px 12px 13px;border-radius:var(--r-lg,20px);background:var(--card,#fafafc);color:var(--on,#1b1c20);
+  font-family:var(--display,system-ui,sans-serif);box-shadow:0 0 0 1px var(--hair,rgba(27,28,32,.1));transition:box-shadow .2s,transform var(--sp-press-t,.5s) var(--sp-press,ease)}
+#ri-welcome .rw-pack:active{transform:scale(.97)}
+#ri-welcome .rw-pack.is-on{box-shadow:0 0 0 2px var(--primary,#007aff)}
+#ri-welcome .rw-cv{position:relative;width:40px;height:40px;border-radius:11px;overflow:hidden;margin-bottom:8px;background:var(--bg)}
+#ri-welcome .rw-cv i{position:absolute;background:var(--ac)}
+#ri-welcome .k-ai{--bg:#1f3be6;--ac:#f3c745}#ri-welcome .k-ai i{width:82%;aspect-ratio:1;border-radius:50%;right:-26%;top:-14%}
+#ri-welcome .k-materials{--bg:#f3c745;--ac:#1f3be6}#ri-welcome .k-materials i{left:6px;top:9px;width:56%;aspect-ratio:1;border:5px solid var(--ac);background:transparent;border-radius:50%;box-sizing:border-box}
+#ri-welcome .k-lifesci{--bg:#138a5e;--ac:#e7e3d8}#ri-welcome .k-lifesci i{width:72%;aspect-ratio:1;right:0;top:0;border-bottom-left-radius:100%}
+#ri-welcome .k-medicine{--bg:#e2412b;--ac:#0f0f0f}#ri-welcome .k-medicine i{inset:0;clip-path:polygon(100% 0,100% 100%,38% 100%)}
+#ri-welcome .rw-name{font-size:15.5px;font-weight:680;line-height:1.25}
+#ri-welcome .rw-desc{font-size:12.5px;line-height:1.4;color:var(--on-2,#44474e)}
+#ri-welcome .rw-src{margin-top:3px;font-size:11px;font-weight:600;color:var(--muted,#6f727a)}
+#ri-welcome .rw-ok{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--primary,#007aff);color:#fff;display:grid;place-items:center;transform:scale(0);transition:transform var(--sp-press-t,.4s) var(--sp-press,ease)}
+#ri-welcome .rw-ok svg{width:13px;height:13px}
+#ri-welcome .rw-pack.is-on .rw-ok{transform:scale(1)}
+#ri-welcome .rw-go{appearance:none;border:0;width:100%;height:52px;border-radius:999px;background:var(--primary,#007aff);color:#fff;font:650 17px/1 var(--display,system-ui,sans-serif);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform var(--sp-press-t,.4s) var(--sp-press,ease)}
+#ri-welcome .rw-go:active{transform:scale(.97)}
+#ri-welcome .rw-note{margin:10px 0 0;text-align:center;font-size:12.5px;color:var(--muted,#6f727a)}
+@media (min-width:700px){#ri-welcome .rw-in{gap:28px}#ri-welcome h1{font-size:32px}}
+@media (max-height:640px){#ri-welcome .rw-in{gap:16px}#ri-welcome .rw-desc{display:none}}
+@keyframes rwUp{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){#ri-welcome .rw-in>*{animation:none}}
+</style>
+<div class="rw-in">
+  <header>
+    <div class="rw-mark" aria-hidden="true"><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="t"><b></b><b></b><b></b></i></div>
+    <h1 id="rw-title">{{title}}</h1>
+    <p class="rw-sub">{{sub}}</p>
+  </header>
+  <section>
+    <h2 id="rw-lang">{{langLabel}}</h2>
+    <div class="rw-seg" role="radiogroup" aria-labelledby="rw-lang">{{langs}}</div>
+  </section>
+  <section>
+    <h2 id="rw-field">{{fieldLabel}}</h2>
+    <div class="rw-packs" role="radiogroup" aria-labelledby="rw-field">{{packs}}</div>
+  </section>
+  <footer>
+    <button type="button" class="rw-go" data-rw-start>{{start}}</button>
+    <p class="rw-note">{{note}}</p>
+  </footer>
+</div>
+<script>
+(function () {
+  var w = document.getElementById('ri-welcome'); if (!w) return;
+  if (!window.__riWelcome) { w.remove(); return; }
+  w.hidden = false;
+  var get = function (s, k) { try { return window[s].getItem(k); } catch (e) { return null; } };
+  var set = function (s, k, v) { try { if (v == null) window[s].removeItem(k); else window[s].setItem(k, v); } catch (e) {} };
+  var pick = get('sessionStorage', 'ri-welcome-pack') || get('localStorage', 'ri-pack') || 'ai';
+  var packs = w.querySelectorAll('[data-rw-pack]');
+  function paint() {
+    for (var i = 0; i < packs.length; i++) {
+      var on = packs[i].getAttribute('data-rw-pack') === pick;
+      packs[i].setAttribute('aria-checked', on ? 'true' : 'false');
+      packs[i].classList.toggle('is-on', on);
+    }
+  }
+  paint();
+  // boot.mjs waits for this before it opens a library
+  var release;
+  window.RIWelcome = { wait: new Promise(function (r) { release = r; }) };
+  w.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-rw-lang],[data-rw-pack],[data-rw-start]');
+    if (!t) return;
+    if (t.hasAttribute('data-rw-pack')) { pick = t.getAttribute('data-rw-pack'); paint(); return; }
+    if (t.hasAttribute('data-rw-lang')) {
+      // the same welcome in the other language (the pages are per language); the pick comes along
+      var l = t.getAttribute('data-rw-lang');
+      if (l === document.documentElement.getAttribute('data-lang')) return;
+      set('localStorage', 'ri-lang', l); set('sessionStorage', 'ri-welcome-pack', pick);
+      w.classList.add('is-leaving');
+      setTimeout(function () { location.replace('../' + l + '/papers.html' + location.search); }, 160);
+      return;
+    }
+    // start: that pack's library; on the web its snapshot starts downloading at once; the splash plays meanwhile,
+    // and the app shows the tutorial (tour.js) once it is up
+    set('localStorage', 'ri-pack', pick); set('localStorage', 'ri-welcomed', 'done'); set('localStorage', 'ri-tour', 'due');
+    set('sessionStorage', 'ri-welcome-pack', null);
+    if (document.documentElement.classList.contains('is-web') && !get('localStorage', 'ri-lib:' + pick)) {
+      var k = document.createElement('link');
+      k.rel = 'preload'; k.as = 'fetch'; k.crossOrigin = 'anonymous';
+      k.href = '../assets/mobile/seed/' + (pick === 'ai' ? '' : pick + '/') + 'papers.json';
+      document.head.appendChild(k);
+    }
+    window.__riWelcome = 0;
+    var sp = document.getElementById('ri-splash');
+    if (sp) sp.classList.remove('is-held');
+    w.classList.add('is-out');
+    setTimeout(function () { w.remove(); }, 520);
+    release();
+  });
+}());
+</script>
+</div>

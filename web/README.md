@@ -7,7 +7,9 @@ The web version is the phone app's pages (`node build.mjs --web` → `web/www`),
 - the DeepSeek key, if you add one, stays in this browser and is sent only to DeepSeek; the 7-day AI limit
   (AI usage) starts on, at ¥5;
 - sharing and exporting use the phone's share sheet where the browser has one, else a download;
-- on a phone it opens in the one-at-a-time view; it can be added to the home screen.
+- on a phone it opens in the one-at-a-time view; it can be added to the home screen;
+- a first visit asks for the language and the field before anything is downloaded, then shows a short tutorial
+  (again from ⋯ → How to use; `?welcome` in the address shows the welcome again).
 
 ## The arXiv relay (one-time, free)
 

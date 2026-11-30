@@ -8,10 +8,10 @@ import { summarizeDeepSeek, streamDeepSeek, completeDeepSeek, classifyDeepSeekEr
 import { files, httpFetch, createKeys, isNative, isWeb, device } from './native.mjs';
 import { usePack } from './feed/packs.mjs';
 
-// the discipline pack (packs.mjs), chosen in the settings: each keeps its own files (<id>/<name>; AI: <name>)
-let PACK_ID = 'ai';
-try { PACK_ID = localStorage.getItem('ri-pack') || 'ai'; } catch { /* storage off */ }
-const PACK = usePack(PACK_ID);
+// the discipline pack (packs.mjs), chosen on the first start (welcome.html) and in the settings: each keeps its own
+// files (<id>/<name>; AI: <name>)
+const packId = () => { try { return localStorage.getItem('ri-pack') || 'ai'; } catch { return 'ai'; } };
+let PACK = usePack(packId());
 const fileName = (name) => (PACK.id === 'ai' ? name : `${PACK.id}/${name}`);
 
 // the same pages run in the iPhone app: say so before the page's other scripts read it
@@ -57,6 +57,8 @@ const keys = createKeys();
 let flushAll = async () => {};
 let service = null;
 const ready = (async () => {
+  // a first start: the language and the discipline are being chosen; then that pack's library
+  if (window.RIWelcome?.wait) { await window.RIWelcome.wait; PACK = usePack(packId()); }
   useFetch(httpFetch);
   useAiFetch(httpFetch);
   const data = {};

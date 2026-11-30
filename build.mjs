@@ -141,6 +141,18 @@ const FEED = {
     becauseRead: 'Because you read “{title}”',
     view_swipe: 'One at a time', viewTip: 'One paper at a time, full screen (V)', view_grid: 'Grid',
     swMore: 'More', swHint: 'Swipe up for the next paper', swHintDesk: 'Scroll, or press ↓, for the next paper',
+    // the tutorial (tour.js)
+    tourMenu: 'How to use', tourSkip: 'Skip', tourNext: 'Next', tourDone: 'Start reading', tourQuery: 'world models', tourMat: 'Materials',
+    tourT1Desk: 'Scroll for the next paper', tourT2Desk: 'Click to open, L to like',
+    tourT1: 'Swipe up for the next paper', tourB1: 'One paper at a time, like a short-video app: swipe up for the next one, down to go back.',
+    tourB1Desk: 'One paper at a time: scroll, or press ↓ or Space, for the next one; ↑ goes back.',
+    tourT2: 'Tap to open, double-tap to like', tourB2: 'Open a paper for its abstract, figures and an AI take. What you like, save and linger on teaches your recommendations.',
+    tourB2Desk: 'Click a paper to open it for its abstract, figures and an AI take; L likes it. What you like, save and linger on teaches your recommendations.',
+    tourT3: 'Like, save, share, or skip it', tourB3: 'The bar below: like, save, share as an image, open. × means not interested, and you get fewer like it. Long-press your saved papers to pick several and export them.',
+    tourB3Desk: 'The buttons beside the card: like (L), save (S), share as an image, open. × means not interested (X), and you get fewer like it.',
+    tourT4: 'Switch tabs, search papers', tourB4: 'Swipe sideways between tabs: For you, Latest and more. The magnifier searches; the ✦ in the search box has the AI find papers for you.',
+    tourB4Desk: 'Click a tab at the top: For you, Latest and more. The magnifier searches; the ✦ in the search box has the AI find papers for you.',
+    tourT5: 'Field, AI and interests are in ⋯', tourB5: 'The ⋯ at the top right switches field and language, takes a DeepSeek key for AI takes and translation, and sets your interests and the 7-day AI limit.',
     swEnd: 'That is everything in this view for now.', swNewBatch: 'New batch', swOpen: 'Open',
     swHidden: 'Got it: fewer papers like this.', swUndo: 'Undo', swLoading: 'Picking papers…', swAi: 'AI take', swShare: 'Share', swSearch: 'Search', swSearchCancel: 'Cancel', swBack: 'Back to the list', swNoResults: 'No papers match. Try fewer or other words.', shelfEmptySaved: 'Papers you save show up here.', shelfEmptyLiked: 'Papers you like show up here.',
     swKeys: '↑ ↓ previous / next · Enter open · L like · S save · A AI take · X not interested · V grid',
@@ -242,6 +254,18 @@ const FEED = {
     becauseRead: '因为你看过「{title}」',
     view_swipe: '单篇浏览', viewTip: '一次看一篇，全屏浏览（V）', view_grid: '多篇浏览',
     swMore: '更多', swHint: '上滑看下一篇', swHintDesk: '滚动或按 ↓ 看下一篇',
+    // 新手教学（tour.js）
+    tourMenu: '新手教学', tourSkip: '跳过', tourNext: '下一步', tourDone: '开始阅读', tourQuery: '世界模型', tourMat: '材料',
+    tourT1Desk: '滚动，看下一篇', tourT2Desk: '点击打开，按 L 点赞',
+    tourT1: '上滑，看下一篇', tourB1: '像刷短视频一样，一次读一篇论文：上滑看下一篇，下滑回到上一篇。',
+    tourB1Desk: '一次读一篇论文：滚动鼠标、按 ↓ 或空格看下一篇，按 ↑ 回到上一篇。',
+    tourT2: '点一下打开，点两下点赞', tourB2: '打开论文能看到摘要、图表和 AI 解读。你点赞、收藏和停留的时间，都会让推荐更懂你。',
+    tourB2Desk: '点击论文打开，能看到摘要、图表和 AI 解读；按 L 点赞。你点赞、收藏和停留的时间，都会让推荐更懂你。',
+    tourT3: '点赞、收藏、分享，或者跳过', tourB3: '底部按钮：点赞、收藏、分享成图片、打开；点 × 表示不感兴趣，类似的会少推。收藏的论文可以长按多选、导出。',
+    tourB3Desk: '卡片旁的按钮：点赞（L）、收藏（S）、分享成图片、打开；× 表示不感兴趣（X），类似的会少推。',
+    tourT4: '切换栏目，搜索论文', tourB4: '左右滑动切换推荐、最新等栏目。点放大镜搜索，搜索框里的 ✦ 让 AI 帮你找论文。',
+    tourB4Desk: '点顶部的栏目切换推荐、最新等。点放大镜搜索，搜索框里的 ✦ 让 AI 帮你找论文。',
+    tourT5: '学科、AI 和兴趣都在 ⋯ 里', tourB5: '右上角 ⋯ 里可以切换学科和语言；填好 DeepSeek 密钥就能用 AI 解读和中文翻译；还能设置兴趣方向和 7 天 AI 用量上限。',
     swEnd: '这一栏暂时看完了。', swNewBatch: '换一批', swOpen: '展开',
     swHidden: '好的，将减少此类推荐。', swUndo: '撤销', swLoading: '正在挑选论文…', swAi: 'AI 解读', swShare: '分享', swSearch: '搜索', swSearchCancel: '取消', swBack: '返回列表', swNoResults: '没有匹配的论文，换几个词试试。', shelfEmptySaved: '收藏的论文会出现在这里。', shelfEmptyLiked: '点过喜欢的论文会出现在这里。',
     swKeys: '↑ ↓ 上一篇 / 下一篇 · Enter 展开 · L 喜欢 · S 收藏 · A AI 解读 · X 不感兴趣 · V 多篇浏览',
@@ -546,20 +570,63 @@ function tabs(L, current) {
 
 // the phone app's loading screen (src/splash.html): inline in the page, so it shows before anything else loads
 const SPLASH_TEXT = {
-  zh: { name: '研究索引', tag: '一次读一篇论文', steps: ['正在连接论文库', '正在整理推荐', '正在加载封面', '准备就绪'], slow: '首次启动，正在获取论文', dl: '正在下载论文 {got} / {total} MB', net: '网络较慢，仍在加载', tracking: '0.06em', tagTracking: '0.12em' },
-  en: { name: 'Research Index', tag: 'One paper at a time', steps: ['Opening the library', 'Picking papers for you', 'Loading covers', 'Ready'], slow: 'First start: fetching papers', dl: 'Downloading papers {got} / {total} MB', net: 'Slow network, still loading', tracking: '-0.02em', tagTracking: '0.01em' },
+  zh: { name: '研究索引', tag: '一次读一篇论文', steps: ['正在连接论文库', '正在整理推荐', '正在加载封面', '准备就绪'], slow: '首次启动，正在获取论文', dl: '正在下载论文 {got} / {total} MB', net: '网络较慢，仍在加载', tracking: '0.06em', tagTracking: '0.12em', cards: ['临床试验', '能源材料', '基因编辑', '智能体'] },
+  en: { name: 'Research Index', tag: 'One paper at a time', steps: ['Opening the library', 'Picking papers for you', 'Loading covers', 'Ready'], slow: 'First start: fetching papers', dl: 'Downloading papers {got} / {total} MB', net: 'Slow network, still loading', tracking: '-0.02em', tagTracking: '0.01em', cards: ['Clinical trials', 'Energy materials', 'Gene editing', 'LLM agents'] },
 };
 function splashHtml(L) {
   const x = SPLASH_TEXT[L] || SPLASH_TEXT.en;
-  // one character after another, the whole name within 0.35 s (a long English name staggers faster)
+  // one character after another once the deck has gathered, the whole name within 0.35 s (a long English name
+  // staggers faster)
   const n = [...x.name].length, gap = Math.min(0.083, 0.35 / Math.max(1, n - 1));
-  const chars = [...x.name].map((c, i) => `<span style="animation-delay:${(0.93 + i * gap).toFixed(3)}s">${esc(c)}</span>`).join('');
-  return fs.readFileSync(path.join(SRC, 'splash.html'), 'utf8')
+  const chars = [...x.name].map((c, i) => `<span style="animation-delay:${(1.8 + i * gap).toFixed(3)}s">${esc(c)}</span>`).join('');
+  let html = fs.readFileSync(path.join(SRC, 'splash.html'), 'utf8');
+  x.cards.forEach((c, i) => { html = html.replace(`{{p${i}}}`, esc(c)); });
+  return html
     .replace('{{chars}}', chars).replace('{{tag}}', esc(x.tag)).replace('{{name}}', esc(x.name))
     .replace('{{tracking}}', x.tracking).replace('{{tagTracking}}', x.tagTracking)
     .replace('{{steps}}', JSON.stringify(x.steps.map((v) => esc(v)))).replace('{{slow}}', JSON.stringify(esc(x.slow)))
     .replace('{{dl}}', JSON.stringify(esc(x.dl))).replace('{{net}}', JSON.stringify(esc(x.net)));
 }
+
+// the first start (src/welcome.html): language and discipline, chosen before any library is opened
+const WELCOME_TEXT = {
+  zh: {
+    title: '欢迎使用研究索引', sub: '一次读一篇论文。先选好语言和学科，之后随时可以在设置里更改。',
+    langLabel: '语言', fieldLabel: '学科', start: '开始阅读', note: '学科可以在 设置 → 学科 中随时切换', tracking: '0.02em',
+    packs: {
+      ai: { desc: '智能体、大模型、强化学习、视觉', src: 'arXiv · Hugging Face' },
+      materials: { desc: '能源材料、催化、凝聚态、计算材料', src: 'arXiv' },
+      lifesci: { desc: '基因编辑、单细胞、神经、免疫', src: 'PubMed · bioRxiv' },
+      medicine: { desc: '临床试验、肿瘤、药物研发', src: 'PubMed · medRxiv' },
+    },
+  },
+  en: {
+    title: 'Welcome to Research Index', sub: 'One paper at a time. Pick your language and field; you can change both in Settings at any time.',
+    langLabel: 'Language', fieldLabel: 'Field', start: 'Start reading', note: 'Switch fields any time in Settings → Field', tracking: '-0.02em',
+    packs: {
+      ai: { desc: 'Agents, LLMs, reinforcement learning, vision', src: 'arXiv · Hugging Face' },
+      materials: { desc: 'Energy materials, catalysis, condensed matter', src: 'arXiv' },
+      lifesci: { desc: 'Gene editing, single-cell, neuroscience, immunology', src: 'PubMed · bioRxiv' },
+      medicine: { desc: 'Clinical trials, oncology, drug discovery', src: 'PubMed · medRxiv' },
+    },
+  },
+};
+function welcomeHtml(L) {
+  const x = WELCOME_TEXT[L] || WELCOME_TEXT.en;
+  const langs = LANGS.map((l) => `<button type="button" role="radio" data-rw-lang="${l}" lang="${I18N[l].htmlLang}" aria-checked="${l === L}">${l === 'en' ? 'English' : '中文'}</button>`).join('');
+  const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const packs = PACK_LIST.map((p) => {
+    const d = x.packs[p.id] || { desc: '', src: '' };
+    return `<button type="button" role="radio" class="rw-pack" data-rw-pack="${p.id}" aria-checked="false"><span class="rw-cv k-${p.id}" aria-hidden="true"><i></i></span><span class="rw-name">${esc(p[L] || p.en)}</span><span class="rw-desc">${esc(d.desc)}</span><span class="rw-src">${esc(d.src)}</span><span class="rw-ok">${check}</span></button>`;
+  }).join('');
+  let html = fs.readFileSync(path.join(SRC, 'welcome.html'), 'utf8');
+  for (const k of ['title', 'sub', 'langLabel', 'fieldLabel', 'start', 'note']) html = html.replace(`{{${k}}}`, esc(x[k]));
+  return html.replace('{{tracking}}', x.tracking).replace('{{langs}}', langs).replace('{{packs}}', packs);
+}
+// Decides, before anything loads, whether this is a first start: nothing chosen yet and no sign of earlier use
+// (a language remembered, a library, a view) — then the welcome shows and the splash and the app wait for it.
+// "pending" while it is up (switching its language reloads the page), "done" once chosen. ?welcome shows it again.
+const WELCOME_HEAD = `<script>(function(){try{var s=localStorage,w=s.getItem('ri-welcomed'),force=/[?&]welcome\\b/.test(location.search);if(w==='done'&&!force)return;if(w!=='pending'&&!force){var used=s.getItem('ri-lang')||s.getItem('ri-view');for(var i=0;!used&&i<s.length;i++)if(/^ri-lib:/.test(s.key(i)||''))used=1;if(used){s.setItem('ri-welcomed','done');return;}}s.setItem('ri-welcomed','pending');window.__riWelcome=1;}catch(e){}}());</script>`;
 
 // The web version's service worker (src/sw.js): the app's files to keep, and a version that changes only when one of
 // them does (the site is rebuilt every day; an unchanged app is not downloaded again)
@@ -576,7 +643,7 @@ function writeServiceWorker(dist) {
 // The web version's head start: the paper snapshot starts downloading at once (before any script runs; only while
 // this browser has no library for the pack yet), and the app's code files all at once instead of one import at a time.
 function webHead() {
-  const seed = `<script>(function(){try{var p=localStorage.getItem('ri-pack')||'ai';if(localStorage.getItem('ri-lib:'+p))return;var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href='../assets/mobile/seed/'+(p==='ai'?'':p+'/')+'papers.json';document.head.appendChild(l);}catch(e){}}());</script>`;
+  const seed = `<script>(function(){try{if(window.__riWelcome)return;var p=localStorage.getItem('ri-pack')||'ai';if(localStorage.getItem('ri-lib:'+p))return;var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href='../assets/mobile/seed/'+(p==='ai'?'':p+'/')+'papers.json';document.head.appendChild(l);}catch(e){}}());</script>`;
   const mods = [...fs.readdirSync(path.join(ROOT, 'mobile', 'src')).filter((f) => f.endsWith('.mjs')).map((f) => `../assets/mobile/${f}`), ...MOBILE_FEED.map((f) => `../assets/mobile/feed/${f}`)];
   const sw = `<script>if('serviceWorker' in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../sw.js',{scope:'../',updateViaCache:'none'}).then(function(r){return r.update();}).catch(function(){})},3000)});</script>`;
   return `\n${seed}\n${sw}\n${mods.map((m) => `<link rel="modulepreload" href="${m}">`).join('\n')}`;
@@ -591,7 +658,7 @@ function layout({ L, title, bodyClass, bar, main, after = '' }) {
 <meta name="viewport" content="width=device-width, initial-scale=1${CTX.mobile ? ', viewport-fit=cover' : ''}">
 <meta name="theme-color" content="#f6f5f1">
 <meta name="color-scheme" content="light">
-<title>${esc(title)}</title>${CTX.web ? `
+<title>${esc(title)}</title>${CTX.mobile && bodyClass === 'page-papers' ? `\n${WELCOME_HEAD}` : ''}${CTX.web ? `
 <meta name="ri-relay" content="${esc(CTX.relay || '')}">${webHead()}
 <meta name="description" content="${esc(L === 'zh' ? '一次读一篇论文：arXiv 智能体、强化学习等方向的论文推荐，带中文翻译和 AI 解读。' : 'One paper at a time: arXiv papers on agents, RL and more, with translation and AI takes.')}">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -604,13 +671,14 @@ function layout({ L, title, bodyClass, bar, main, after = '' }) {
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/swipe.css">
 <link rel="stylesheet" href="../assets/usage.css">
-<link rel="stylesheet" href="../assets/glass.css">${CTX.mobile ? '\n<script type="module" src="../assets/mobile/boot.mjs"></script>' : ''}
+<link rel="stylesheet" href="../assets/glass.css">${CTX.mobile && bodyClass === 'page-papers' ? '\n<link rel="stylesheet" href="../assets/tour.css">' : ''}${CTX.mobile ? '\n<script type="module" src="../assets/mobile/boot.mjs"></script>' : ''}
 <script src="../assets/glass.js" defer></script>
 <script src="../assets/update.js" defer></script>
-<script src="../assets/app.js" defer></script>${bodyClass === 'page-papers' ? '\n<script src="../assets/katex/katex.min.js" defer></script>\n<script src="../assets/feed.js" defer></script>\n<script src="../assets/swipe.js" defer></script>\n<script src="../assets/qrcode.js" defer></script>\n<script src="../assets/share.js" defer></script>\n<script src="../assets/export.js" defer></script>\n<script src="../assets/usage.js" defer></script>' : ''}
+<script src="../assets/app.js" defer></script>${bodyClass === 'page-papers' ? '\n<script src="../assets/katex/katex.min.js" defer></script>\n<script src="../assets/feed.js" defer></script>\n<script src="../assets/swipe.js" defer></script>\n<script src="../assets/qrcode.js" defer></script>\n<script src="../assets/share.js" defer></script>\n<script src="../assets/export.js" defer></script>\n<script src="../assets/usage.js" defer></script>' : ''}${CTX.mobile && bodyClass === 'page-papers' ? '\n<script src="../assets/tour.js" defer></script>' : ''}
 </head>
 <body class="${bodyClass}">${CTX.mobile && bodyClass === 'page-papers' ? `
-${splashHtml(L)}` : ''}
+${splashHtml(L)}
+${welcomeHtml(L)}` : ''}
 <header class="bar"><div class="bar-inner">${bar}</div><div class="progress" aria-hidden="true"><span></span></div></header>
 <div class="scroller" id="scroller">
 ${main}
@@ -900,7 +968,7 @@ function papersPage(L, config) {
         <button type="button" data-sw-menu="tune">${F.interests}</button>
         <button type="button" data-sw-menu="ai">${F.aiTitle}</button>
         <button type="button" data-sw-menu="usage">${F.usageMenu}</button>
-        <button type="button" data-sw-menu="about">${I18N[L].client.about}</button>
+        ${CTX.mobile ? `<button type="button" data-tour-open>${F.tourMenu}</button>\n        ` : ''}<button type="button" data-sw-menu="about">${I18N[L].client.about}</button>
         <button type="button" data-sw-menu="grid">${F.view_grid}<kbd>V</kbd></button>
       </div>
     </div>
@@ -1003,7 +1071,7 @@ export function build({ quiet = false, docsDir = DOCS_DIR, outDir = DIST, mobile
   }
 
   fs.mkdirSync(path.join(DIST, 'assets', 'fonts'), { recursive: true });
-  for (const f of ['style.css', 'app.js', 'icon.svg', 'feed.css', 'feed.js', 'swipe.css', 'swipe.js', 'glass.css', 'glass.js', 'update.js', 'share.js', 'export.js', 'usage.js', 'usage.css']) fs.writeFileSync(path.join(DIST, 'assets', f), fs.readFileSync(path.join(SRC, f)));
+  for (const f of ['style.css', 'app.js', 'icon.svg', 'feed.css', 'feed.js', 'swipe.css', 'swipe.js', 'glass.css', 'glass.js', 'update.js', 'share.js', 'export.js', 'usage.js', 'usage.css', 'tour.js', 'tour.css']) fs.writeFileSync(path.join(DIST, 'assets', f), fs.readFileSync(path.join(SRC, f)));
   if (mobile) copyMobile(DIST, seedDir);
 
   // KaTeX for formulas (bundled, so math renders offline too)

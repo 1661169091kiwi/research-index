@@ -1,49 +1,100 @@
 <div id="ri-splash" role="status" aria-live="polite" aria-label="{{name}}">
+<script>
+// first start: the whole show; afterwards (this pack has a library here) a short one, so the app still opens at
+// once; while the welcome (welcome.html) is up the splash waits behind it, its animations held at the start
+(function () {
+  var el = document.currentScript.parentNode, quick = false;
+  try { quick = !!localStorage.getItem('ri-lib:' + (localStorage.getItem('ri-pack') || 'ai')); } catch (e) {}
+  if (window.__riWelcome) el.className = 'is-held';
+  else if (quick) el.className = 'is-quick';
+}());
+</script>
 <style>
-/* Research Index — the phone's loading screen (designed in Remotion: D:\D-projects\Idea_of_papers\splash).
-   Inline, so it is on screen before any stylesheet or script has loaded. */
-#ri-splash{--pg:#eef0f4;--ink:#16171b;--mu:rgba(22,23,27,.5);--gl:rgba(255,255,255,.6);--rim:rgba(255,255,255,.9);--tr:rgba(20,24,40,.08);
+/* Research Index — the phone's loading screen, "the deck" (designed in Remotion: D:\D-projects\Idea_of_papers\splash,
+   Deck.tsx). Four paper cards, one per discipline, are dealt in and fan out like a hand; the fan closes and the cards
+   shrink into the icon (the blue AI card becomes the tile, the others stay behind it as layers that shuffle while the
+   app loads); when everything is ready they swing away and the page settles in. Inline, so it is on screen before
+   any script has run. */
+#ri-splash{--pg:#eef0f4;--ink:#16171b;--mu:rgba(22,23,27,.5);--tr:rgba(20,24,40,.09);--cd:#fff;--ln:rgba(20,24,40,.08);--sh:rgba(20,30,70,.16);--pr:#007aff;
   position:fixed;inset:0;z-index:2147483000;background:var(--pg);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
   font-family:"Inter","Inter Variable","Noto Sans SC Variable","Noto Sans SC","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;-webkit-user-select:none;user-select:none;
-  transition:background-color .5s ease,opacity .5s ease}
-@media (prefers-color-scheme:dark){#ri-splash{--pg:#111216;--ink:#f2f3f5;--mu:rgba(235,236,240,.56);--gl:rgba(40,42,48,.6);--rim:rgba(255,255,255,.16);--tr:rgba(255,255,255,.09)}}
-#ri-splash .b{position:absolute;border-radius:50%;filter:blur(48px);opacity:0;animation:rsFade .6s ease forwards,rsDrift 9s ease-in-out infinite alternate}
-#ri-splash .b1{left:-100px;top:12%;width:340px;height:340px;background:#007aff;--o:.22}
-#ri-splash .b2{right:-90px;top:62%;width:310px;height:310px;background:#f3c246;--o:.26;animation-delay:0s,-3s}
-#ri-splash .b3{left:-50px;top:72%;width:240px;height:240px;background:#14805e;--o:.14;animation-delay:0s,-6s}
-@media (prefers-color-scheme:dark){#ri-splash .b1{--o:.28}#ri-splash .b2{--o:.17}#ri-splash .b3{--o:.16}}
-#ri-splash .in{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:-6vh;transition:transform .55s cubic-bezier(.4,0,.2,1),opacity .45s ease,filter .5s ease}
-#ri-splash .tile{position:relative;width:112px;height:112px;border-radius:26px;overflow:hidden;background:linear-gradient(150deg,#3352ff,#1f3be6 55%,#1630c2);
-  box-shadow:0 16px 36px rgba(31,59,230,.32),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 8px rgba(0,0,0,.18);
-  opacity:0;animation:rsTile .75s cubic-bezier(.34,1.5,.5,1) .12s forwards,rsBreathe 3.2s ease-in-out 1.6s infinite}
-#ri-splash .tile i{position:absolute;background:#fff;border-radius:2.5px}
-#ri-splash .p1{left:21.9%;top:21.9%;width:15.6%;height:56.25%;transform-origin:top;transform:scaleY(0);animation:rsY .42s cubic-bezier(.2,.9,.2,1) .46s forwards}
-#ri-splash .p2{left:46.9%;top:21.9%;width:31.25%;height:15.6%;transform-origin:left;transform:scaleX(0);animation:rsX .42s cubic-bezier(.2,.9,.2,1) .62s forwards}
-#ri-splash .p3{left:62.5%;top:62.5%;width:15.6%;height:15.6%;transform:scale(0);animation:rsPop .5s cubic-bezier(.3,1.9,.5,1) .86s forwards}
-#ri-splash .gl{position:absolute;top:-40%;bottom:-40%;width:35%;left:-60%;transform:rotate(22deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.42),rgba(255,255,255,0));animation:rsGlint .6s ease 1.32s}
+  transition:background-color .5s ease}
+@media (prefers-color-scheme:dark){#ri-splash{--pg:#111216;--ink:#f2f3f5;--mu:rgba(235,236,240,.56);--tr:rgba(255,255,255,.1);--cd:#1c1d22;--ln:rgba(255,255,255,.1);--sh:rgba(0,0,0,.45);--pr:#0a84ff}}
+#ri-splash .in{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:-6vh}
+/* the deck: a box where the icon will be; each card hangs from its centre, in four wrappers: .cd flies away at
+   the end, .dl deals it in, .sh shuffles it while loading, .pc is the card (fanned, then gathered) */
+#ri-splash .dk{position:relative;width:112px;height:112px}
+#ri-splash .cd{position:absolute;left:50%;top:50%;width:0;height:0;transition:transform .55s cubic-bezier(.45,0,.2,1),opacity .4s ease,filter .5s ease}
+#ri-splash .dl{position:absolute;left:0;top:0;animation:rsDeal .75s cubic-bezier(.3,1.25,.5,1) both;animation-delay:calc(.07s + var(--i) * .13s)}
+#ri-splash .sh{position:absolute;left:0;top:0}
+#ri-splash .pc{position:absolute;left:0;top:0;width:149px;height:198px;border-radius:14px;overflow:hidden;background:var(--bg);
+  transform:translate(-50%,-50%) translate(var(--lx),var(--ly)) rotate(var(--la));box-shadow:0 9px 22px var(--sh);
+  animation:rsHand 1.55s .45s both}
+#ri-splash .c0{--i:0;--bg:#e2412b;--fg:#fff;--ac:#0f0f0f;--fa:-21deg;--la:-13deg;--lx:-8px;--ly:2px}
+#ri-splash .c1{--i:1;--bg:#f3c745;--fg:#0f0f0f;--ac:#1f3be6;--fa:-7deg;--la:4deg;--lx:1.5px;--ly:-10px}
+#ri-splash .c2{--i:2;--bg:#138a5e;--fg:#fff;--ac:#e7e3d8;--fa:7deg;--la:15deg;--lx:9px;--ly:1.5px}
+#ri-splash .c3{--i:3;--bg:#1f3be6;--fg:#fff;--ac:#f3c745;--fa:21deg;--la:0deg;--lx:0px;--ly:0px}
+#ri-splash .c3 .pc{background:linear-gradient(150deg,#3352ff,#1f3be6 55%,#1630c2);box-shadow:0 10px 24px var(--sh),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 8px rgba(0,0,0,.18)}
+/* the layers behind the icon shuffle gently while the app loads (each a little after the one before) */
+#ri-splash .c0 .sh{--sx:-4px;--sy:-1px;--sa:-5deg}
+#ri-splash .c1 .sh{--sx:0px;--sy:-5px;--sa:3deg}
+#ri-splash .c2 .sh{--sx:4px;--sy:-1px;--sa:5deg}
+#ri-splash .c0 .sh,#ri-splash .c1 .sh,#ri-splash .c2 .sh{animation:rsShuffle 1.8s ease-in-out infinite;animation-delay:calc(2.6s + var(--i) * .3s)}
+/* the card as a paper: a generated cover (as the app draws them), its title in outline below */
+#ri-splash .pp{position:absolute;left:50%;top:50%;width:149px;height:198px;margin:-99px 0 0 -74.5px;animation:rsGone .42s ease 1.28s both}
+#ri-splash .cv{position:absolute;left:0;right:0;top:0;height:127px;background:var(--bg);color:var(--fg);overflow:hidden}
+#ri-splash .c3 .cv{background:#1f3be6}
+#ri-splash .cv b{position:absolute;top:10px;left:12px;z-index:2;font-size:9.5px;font-weight:650}
+#ri-splash .cv em{position:absolute;left:12px;right:8px;bottom:9px;z-index:2;font-style:normal;font-size:36px;font-weight:760;line-height:.9;letter-spacing:-.045em;white-space:nowrap}
+#ri-splash .c1 .cv em{font-size:27px}
+#ri-splash .cv i{position:absolute;background:var(--ac)}
+#ri-splash .c0 .cv i{inset:0;clip-path:polygon(100% 0,100% 100%,38% 100%)}
+#ri-splash .c1 .cv i{left:12px;top:28px;width:46%;aspect-ratio:1;border:11px solid var(--ac);background:transparent;border-radius:50%;box-sizing:border-box}
+#ri-splash .c2 .cv i{width:72%;aspect-ratio:1;right:0;top:0;border-bottom-left-radius:100%}
+#ri-splash .c3 .cv i{width:82%;aspect-ratio:1;border-radius:50%;right:-26%;top:-14%}
+#ri-splash .tx{position:absolute;left:0;right:0;top:127px;bottom:0;background:var(--cd);padding:12px 11px;display:flex;flex-direction:column;gap:6px}
+#ri-splash .tx s{display:block;height:9px;border-radius:5px;background:var(--ln)}
+#ri-splash .tx s:nth-child(1){width:86%}#ri-splash .tx s:nth-child(2){width:64%}#ri-splash .tx s:nth-child(3){width:38%;height:7px;margin-top:5px}
+/* the icon's three white pieces, drawn once the deck has gathered, and a glint */
+#ri-splash .mk i{position:absolute;background:#fff;border-radius:2.5px}
+#ri-splash .p1{left:21.9%;top:21.9%;width:15.6%;height:56.25%;transform-origin:top;transform:scaleY(0);animation:rsY .42s cubic-bezier(.2,.9,.2,1) 1.67s forwards}
+#ri-splash .p2{left:46.9%;top:21.9%;width:31.25%;height:15.6%;transform-origin:left;transform:scaleX(0);animation:rsX .42s cubic-bezier(.2,.9,.2,1) 1.83s forwards}
+#ri-splash .p3{left:62.5%;top:62.5%;width:15.6%;height:15.6%;transform:scale(0);animation:rsPop .5s cubic-bezier(.3,1.9,.5,1) 2.08s forwards}
+#ri-splash .gl{position:absolute;top:-40%;bottom:-40%;width:35%;left:-60%;transform:rotate(22deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.42),rgba(255,255,255,0));animation:rsGlint .6s ease 2.32s}
 #ri-splash.is-ready .gl{animation:rsGlint2 .6s ease}
-#ri-splash .nm{margin-top:30px;display:flex;font-size:34px;font-weight:750;color:var(--ink);letter-spacing:{{tracking}}}
+/* the name, the line under it, and what is loading */
+#ri-splash .wd{display:flex;flex-direction:column;align-items:center;transition:transform .5s cubic-bezier(.45,0,.2,1),opacity .35s ease,filter .45s ease}
+#ri-splash .nm{margin-top:34px;display:flex;font-size:34px;font-weight:750;color:var(--ink);letter-spacing:{{tracking}}}
 #ri-splash .nm span{display:inline-block;white-space:pre;opacity:0;transform:translateY(17px);filter:blur(4px);animation:rsRise .6s cubic-bezier(.3,1.35,.5,1) forwards}
-#ri-splash .tg{margin-top:9px;font-size:15px;font-weight:500;color:var(--mu);letter-spacing:{{tagTracking}};opacity:0;transform:translateY(7px);animation:rsUp .5s cubic-bezier(.2,.9,.3,1) 1.26s forwards}
-#ri-splash .pill{margin-top:54px;padding:7px;border-radius:99px;background:var(--gl);border:1px solid var(--rim);
-  -webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:0 8px 22px rgba(20,30,70,.12),inset 0 1px 0 var(--rim);
-  opacity:0;transform:scale(.7);animation:rsPill .55s cubic-bezier(.3,1.45,.5,1) 1.38s forwards}
-#ri-splash .tk{position:relative;width:164px;height:6px;border-radius:99px;background:var(--tr);overflow:hidden}
-#ri-splash .fl{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(90deg,#4aa3ff,#007aff);box-shadow:0 0 8px rgba(0,122,255,.55);overflow:hidden;transition:width .45s cubic-bezier(.2,.9,.3,1)}
-#ri-splash .fl::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-60px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.7),rgba(255,255,255,0));animation:rsSheen 1.1s linear infinite}
-#ri-splash .st{margin-top:13px;height:18px;font-size:13px;font-weight:550;color:var(--mu);text-align:center;font-variant-numeric:tabular-nums;opacity:0;animation:rsFade .4s ease 1.5s forwards;--o:1;transition:color .25s}
+#ri-splash .tg{margin-top:9px;font-size:15px;font-weight:500;color:var(--mu);letter-spacing:{{tagTracking}};opacity:0;transform:translateY(7px);animation:rsUp .5s cubic-bezier(.2,.9,.3,1) 2.2s forwards}
+#ri-splash .tk{margin-top:52px;position:relative;width:140px;height:4px;border-radius:2px;background:var(--tr);overflow:hidden;opacity:0;transform:scaleX(.6);animation:rsLine .5s cubic-bezier(.2,.9,.3,1) 2.45s forwards}
+#ri-splash .fl{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:var(--pr);transition:width .45s cubic-bezier(.2,.9,.3,1)}
+#ri-splash .st{margin-top:13px;height:18px;font-size:13px;font-weight:550;color:var(--mu);text-align:center;font-variant-numeric:tabular-nums;opacity:0;animation:rsFade .4s ease 2.5s forwards;--o:1;transition:color .25s}
 #ri-splash .st b{font-weight:inherit;display:inline-block;animation:rsUp .3s ease both}
 #ri-splash .st i{font-style:normal;animation:rsDot 1.2s ease-in-out infinite}
 #ri-splash .st i:nth-of-type(2){animation-delay:.2s}#ri-splash .st i:nth-of-type(3){animation-delay:.4s}
-#ri-splash.is-ready .st{color:#007aff}
-/* everything loaded: the splash lifts away and the page settles in */
+#ri-splash.is-ready .st{color:var(--pr)}
+/* a later start: the deck is already gathered and the icon drawn; it fades in and shuffles while the app loads */
+#ri-splash.is-quick .in{animation:rsFade .22s ease both}
+#ri-splash.is-quick .dl,#ri-splash.is-quick .pc,#ri-splash.is-quick .pp,#ri-splash.is-quick .mk i,#ri-splash.is-quick .gl,#ri-splash.is-quick .nm span,#ri-splash.is-quick .tg,#ri-splash.is-quick .tk,#ri-splash.is-quick .st{animation-duration:0s;animation-delay:0s}
+#ri-splash.is-quick .c0 .sh,#ri-splash.is-quick .c1 .sh,#ri-splash.is-quick .c2 .sh{animation-delay:calc(.25s + var(--i) * .3s)}
+/* the welcome is up: everything waits at its start */
+#ri-splash.is-held,#ri-splash.is-held *{animation-play-state:paused!important}
+/* everything loaded: the layers swing away, the icon lifts off, the page settles in */
 #ri-splash.is-out{pointer-events:none;background-color:transparent}
-#ri-splash.is-out .in{transform:translateY(-34px) scale(1.06);opacity:0;filter:blur(6px)}
-#ri-splash.is-out .b{transition:opacity .4s;opacity:0!important}
-@keyframes rsFade{to{opacity:var(--o,1)}}
-@keyframes rsDrift{from{transform:translate(0,0)}to{transform:translate(28px,-22px)}}
-@keyframes rsTile{from{opacity:0;transform:scale(.55) rotate(-10deg)}40%{opacity:1}to{opacity:1;transform:none}}
-@keyframes rsBreathe{50%{transform:scale(1.012)}}
+#ri-splash.is-out .c0{transform:translate(-134px,-15px) rotate(-38deg);opacity:0;filter:blur(5px)}
+#ri-splash.is-out .c1{transform:translate(0,-75px);opacity:0;filter:blur(5px)}
+#ri-splash.is-out .c2{transform:translate(134px,-15px) rotate(38deg);opacity:0;filter:blur(5px)}
+#ri-splash.is-out .c3{transform:translate(0,-26px) scale(1.12);opacity:0;filter:blur(4px)}
+#ri-splash.is-out .wd{transform:translateY(-11px);opacity:0;filter:blur(4px)}
+@keyframes rsDeal{from{opacity:0;transform:translateY(560px) rotate(calc((var(--i) - 1.5) * 14deg))}30%{opacity:1}to{opacity:1;transform:none}}
+@keyframes rsHand{
+  0%{width:149px;height:198px;border-radius:14px;transform-origin:50% 150%;transform:translate(-50%,-50%) translate(0px,41px) rotate(0deg);animation-timing-function:cubic-bezier(.3,1.35,.5,1)}
+  36%,48%{width:149px;height:198px;border-radius:14px;transform-origin:50% 150%;transform:translate(-50%,-50%) translate(0px,41px) rotate(var(--fa));animation-timing-function:cubic-bezier(.3,1.1,.4,1)}
+  100%{width:112px;height:112px;border-radius:26px;transform-origin:50% 50%;transform:translate(-50%,-50%) translate(var(--lx),var(--ly)) rotate(var(--la))}}
+@keyframes rsShuffle{0%,100%{transform:none}50%{transform:translate(var(--sx),var(--sy)) rotate(var(--sa))}}
+@keyframes rsGone{to{opacity:0}}
+@keyframes rsFade{from{opacity:0}to{opacity:var(--o,1)}}
 @keyframes rsY{to{transform:scaleY(1)}}
 @keyframes rsX{to{transform:scaleX(1)}}
 @keyframes rsPop{to{transform:scale(1)}}
@@ -51,32 +102,40 @@
 @keyframes rsGlint2{from{left:-60%}to{left:140%}}
 @keyframes rsRise{to{opacity:1;transform:none;filter:none}}
 @keyframes rsUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-@keyframes rsPill{to{opacity:1;transform:none}}
-@keyframes rsSheen{to{left:180px}}
+@keyframes rsLine{to{opacity:1;transform:none}}
 @keyframes rsDot{0%,100%{opacity:.25}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){#ri-splash *,#ri-splash *::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+@media (prefers-reduced-motion:reduce){#ri-splash *,#ri-splash *::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}#ri-splash .cd{transition:opacity .3s!important}}
 body.ri-settle .swipe,body.ri-settle .scroller{animation:rsSettle .55s cubic-bezier(.2,.9,.3,1) both}
 @keyframes rsSettle{from{opacity:.4;transform:translateY(26px) scale(.975)}}
 </style>
-<i class="b b1"></i><i class="b b2"></i><i class="b b3"></i>
 <div class="in">
-  <div class="tile" aria-hidden="true"><i class="p1"></i><i class="p2"></i><i class="p3"></i><span class="gl"></span></div>
-  <div class="nm" aria-hidden="true">{{chars}}</div>
-  <div class="tg">{{tag}}</div>
-  <div class="pill" aria-hidden="true"><div class="tk"><div class="fl"></div></div></div>
-  <div class="st"></div>
+  <div class="dk" aria-hidden="true">
+    <div class="cd c0"><div class="dl"><div class="sh"><div class="pc"><div class="pp"><div class="cv"><b>{{p0}}</b><i></i><em>Trials</em></div><div class="tx"><s></s><s></s><s></s></div></div></div></div></div></div>
+    <div class="cd c1"><div class="dl"><div class="sh"><div class="pc"><div class="pp"><div class="cv"><b>{{p1}}</b><i></i><em>Perovskite</em></div><div class="tx"><s></s><s></s><s></s></div></div></div></div></div></div>
+    <div class="cd c2"><div class="dl"><div class="sh"><div class="pc"><div class="pp"><div class="cv"><b>{{p2}}</b><i></i><em>CRISPR</em></div><div class="tx"><s></s><s></s><s></s></div></div></div></div></div></div>
+    <div class="cd c3"><div class="dl"><div class="sh"><div class="pc"><div class="pp"><div class="cv"><b>{{p3}}</b><i></i><em>Agents</em></div><div class="tx"><s></s><s></s><s></s></div></div><div class="mk"><i class="p1"></i><i class="p2"></i><i class="p3"></i></div><span class="gl"></span></div></div></div></div>
+  </div>
+  <div class="wd">
+    <div class="nm" aria-hidden="true">{{chars}}</div>
+    <div class="tg">{{tag}}</div>
+    <div class="tk" aria-hidden="true"><div class="fl"></div></div>
+    <div class="st"></div>
+  </div>
 </div>
 <script>
 // Stays until the app is really ready: its code and the paper snapshot have loaded and the feed service has started
-// (1), papers are on screen (2), and the first ones' covers and the fonts have loaded (3). The bar moves toward each
+// (1), papers are on screen (2), and the first ones' covers and the fonts have loaded (3). The line moves toward each
 // stage as it is reached and creeps on in between, so it never looks stuck; while the snapshot downloads it shows how
-// much has arrived (boot.mjs calls RISplash.loading). At least 1.9 s on screen (the mark and the name finish drawing).
-// It never lifts onto an empty page: only once the app is up does it give up waiting for papers (15 s; a first start
-// without a snapshot then shows the page's own progress), and only after 2 minutes if the app never comes up.
+// much has arrived (boot.mjs calls RISplash.loading). On a first start at least 2.5 s on screen (the deck gathers
+// and the name lands), afterwards 0.45 s. It never lifts onto an empty page: only once the app is up does it give up
+// waiting for papers (15 s; a first start without a snapshot then shows the page's own progress), and only after
+// 2 minutes if the app never comes up. While the welcome is up it waits, and its clock starts when the welcome goes.
 (function () {
   var el = document.getElementById('ri-splash'); if (!el) return;
   var S = {{steps}}, SLOW = {{slow}}, DL = {{dl}}, NET = {{net}};
   var fill = el.querySelector('.fl'), st = el.querySelector('.st');
+  var quick = el.classList.contains('is-quick');
+  var MIN = quick ? 450 : 2500, LINE = quick ? 0 : 2400;
   var t0 = performance.now(), stage = 0, shown = '', shownKind = '', cur = 0, since = t0, coverWait = 0, done = false, dl = null;
   var GOAL = [0.34, 0.7, 0.92, 1];
   // a new message rises in; the same message with new numbers (the download's MB) only changes its text, so it does not
@@ -101,8 +160,11 @@ body.ri-settle .swipe,body.ri-settle .scroller{animation:rsSettle .55s cubic-bez
     setTimeout(function () {
       el.classList.add('is-out');
       document.body.classList.add('ri-settle');
-      setTimeout(function () { el.remove(); document.body.classList.remove('ri-settle'); }, 620);
-    }, 420);
+      setTimeout(function () {
+        el.remove(); document.body.classList.remove('ri-settle');
+        try { window.dispatchEvent(new Event('ri:splash-gone')); } catch (e) {}
+      }, 620);
+    }, quick ? 160 : 420);
   }
   var mb = function (n) { return (n / 1048576).toFixed(n < 1048576 ? 2 : 1); };
   // the snapshot's download: bytes so far, and the total when known
@@ -110,11 +172,12 @@ body.ri-settle .swipe,body.ri-settle .scroller{animation:rsSettle .55s cubic-bez
   (function tick() {
     if (done) return;
     var now = performance.now();
+    if (el.classList.contains('is-held')) { t0 = since = now; return setTimeout(tick, 40); }
     if (stage === 0 && ready1()) { stage = 1; since = now; }
     if (stage === 1 && cards().length) { stage = 2; since = now; coverWait = now; }
     var goal = GOAL[stage], next = GOAL[Math.min(3, stage + 1)];
     if (stage === 0 && dl && dl.got) {
-      // downloading the snapshot: the text and the bar say how far it has got
+      // downloading the snapshot: the text and the line say how far it has got
       var f = dl.total ? Math.min(1, dl.got / dl.total) : 0;
       say(DL.replace('{got}', mb(dl.got)).replace('{total}', dl.total ? mb(dl.total) : '?'), true, 'dl');
       goal = dl.total ? 0.04 + 0.28 * f : goal;
@@ -126,8 +189,8 @@ body.ri-settle .swipe,body.ri-settle .scroller{animation:rsSettle .55s cubic-bez
       goal += (next - goal) * 0.75 * (1 - Math.exp(-(now - since) / 4000));
     }
     cur += (goal - cur) * 0.14;
-    if (now - t0 > 1400) fill.style.width = (cur * 100).toFixed(1) + '%';
-    var minOk = now - t0 > 1900; // the name has landed
+    if (now - t0 > LINE) fill.style.width = (cur * 100).toFixed(1) + '%';
+    var minOk = now - t0 > MIN;
     if (minOk && stage === 2 && (coversIn() || now - coverWait > 2500)) return finish();
     if (stage === 1 && now - since > 15000) return finish();
     if (now - t0 > 120000) return finish();
