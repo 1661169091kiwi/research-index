@@ -31,7 +31,7 @@
 #ri-splash .tk{position:relative;width:164px;height:6px;border-radius:99px;background:var(--tr);overflow:hidden}
 #ri-splash .fl{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(90deg,#4aa3ff,#007aff);box-shadow:0 0 8px rgba(0,122,255,.55);overflow:hidden;transition:width .45s cubic-bezier(.2,.9,.3,1)}
 #ri-splash .fl::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-60px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.7),rgba(255,255,255,0));animation:rsSheen 1.1s linear infinite}
-#ri-splash .st{margin-top:13px;height:18px;font-size:13px;font-weight:550;color:var(--mu);text-align:center;opacity:0;animation:rsFade .4s ease 1.5s forwards;--o:1;transition:color .25s}
+#ri-splash .st{margin-top:13px;height:18px;font-size:13px;font-weight:550;color:var(--mu);text-align:center;font-variant-numeric:tabular-nums;opacity:0;animation:rsFade .4s ease 1.5s forwards;--o:1;transition:color .25s}
 #ri-splash .st b{font-weight:inherit;display:inline-block;animation:rsUp .3s ease both}
 #ri-splash .st i{font-style:normal;animation:rsDot 1.2s ease-in-out infinite}
 #ri-splash .st i:nth-of-type(2){animation-delay:.2s}#ri-splash .st i:nth-of-type(3){animation-delay:.4s}
@@ -77,11 +77,14 @@ body.ri-settle .swipe,body.ri-settle .scroller{animation:rsSettle .55s cubic-bez
   var el = document.getElementById('ri-splash'); if (!el) return;
   var S = {{steps}}, SLOW = {{slow}}, DL = {{dl}}, NET = {{net}};
   var fill = el.querySelector('.fl'), st = el.querySelector('.st');
-  var t0 = performance.now(), stage = 0, shown = '', cur = 0, since = t0, coverWait = 0, done = false, dl = null;
+  var t0 = performance.now(), stage = 0, shown = '', shownKind = '', cur = 0, since = t0, coverWait = 0, done = false, dl = null;
   var GOAL = [0.34, 0.7, 0.92, 1];
-  function say(text, dots) {
-    var key = text + dots;
-    if (shown === key) return; shown = key;
+  // a new message rises in; the same message with new numbers (the download's MB) only changes its text, so it does not
+  // replay the rise or restart the dots on every update
+  function say(text, dots, kind) {
+    kind = (kind || text) + dots;
+    if (shownKind === kind) { if (shown !== text) { shown = text; st.firstChild.textContent = text; } return; }
+    shownKind = kind; shown = text;
     st.innerHTML = '<b>' + text + '</b>' + (dots ? '<i>.</i><i>.</i><i>.</i>' : ' ✓');
   }
   say(S[0], true);
@@ -113,7 +116,7 @@ body.ri-settle .swipe,body.ri-settle .scroller{animation:rsSettle .55s cubic-bez
     if (stage === 0 && dl && dl.got) {
       // downloading the snapshot: the text and the bar say how far it has got
       var f = dl.total ? Math.min(1, dl.got / dl.total) : 0;
-      say(DL.replace('{got}', mb(dl.got)).replace('{total}', dl.total ? mb(dl.total) : '?'), true);
+      say(DL.replace('{got}', mb(dl.got)).replace('{total}', dl.total ? mb(dl.total) : '?'), true, 'dl');
       goal = dl.total ? 0.04 + 0.28 * f : goal;
     } else {
       if (stage === 0) say(now - t0 > 8000 ? NET : S[0], true);
